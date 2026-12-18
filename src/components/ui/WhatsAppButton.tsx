@@ -20,14 +20,14 @@ type Props = {
 };
 
 const base =
-  "group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full font-semibold transition-colors duration-200";
+  "group relative inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-[color,background-color,border-color,transform] duration-200 active:translate-y-px";
 
 const variants = {
   solid:
-    "bg-lime text-onlime hover:bg-lime-soft active:translate-y-px",
-  outline: "border border-white/20 text-fg hover:border-lime/70 hover:bg-lime/[.07] hover:text-lime",
+    "bg-lime text-onlime hover:bg-lime-soft",
+  outline: "border border-white/20 text-fg hover:border-lime/70",
 };
-const sizes = { md: "min-h-12 px-6 text-[15px]", lg: "min-h-14 px-8 text-base" };
+const sizes = { md: "min-h-12 px-6 text-body", lg: "min-h-14 px-8 text-base" };
 
 export function WhatsAppButton({
   href,
@@ -61,7 +61,7 @@ export function WhatsAppButton({
         </>
       )}
       {arrow && (
-        <IconArrow className="relative h-4 w-4 flex-none transition-transform duration-200 group-hover:translate-x-0.5" />
+        <IconArrow className="relative h-4 w-4 flex-none" />
       )}
     </a>
   );
