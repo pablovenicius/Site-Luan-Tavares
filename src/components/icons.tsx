@@ -6,7 +6,7 @@ const base = {
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.6,
+  strokeWidth: 1.7, // mesmo traço do app
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
   "aria-hidden": true,
@@ -18,7 +18,7 @@ export const IconWhatsApp = (p: IconProps) => (
   </svg>
 );
 export const IconCheck = (p: IconProps) => (
-  <svg {...base} strokeWidth={2} {...p}>
+  <svg {...base} {...p}>
     <path d="M4 12.5l5 5L20 6.5" />
   </svg>
 );
@@ -33,12 +33,12 @@ export const IconClose = (p: IconProps) => (
   </svg>
 );
 export const IconArrow = (p: IconProps) => (
-  <svg {...base} strokeWidth={1.8} {...p}>
+  <svg {...base} {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
 export const IconInstagram = (p: IconProps) => (
-  <svg {...base} strokeWidth={1.7} {...p}>
+  <svg {...base} {...p}>
     <rect x="3" y="3" width="18" height="18" rx="5" />
     <circle cx="12" cy="12" r="4.2" />
     <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
@@ -46,8 +46,7 @@ export const IconInstagram = (p: IconProps) => (
 );
 export const IconDumbbell = (p: IconProps) => (
   <svg {...base} {...p}>
-    <path d="M3 12h2M19 12h2M7 8v8M17 8v8" />
-    <rect x="7" y="9.5" width="10" height="5" rx="1" />
+    <path d="M3 12h2M19 12h2M7 8v8M17 8v8M7 9.5h10v5H7z" />
   </svg>
 );
 export const IconApp = (p: IconProps) => (
@@ -59,8 +58,7 @@ export const IconApp = (p: IconProps) => (
 );
 export const IconPlay = (p: IconProps) => (
   <svg {...base} {...p}>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M10.2 8.6l5 3.4-5 3.4z" />
+    <path d="M10 8.4l5 3.6-5 3.6z" />
   </svg>
 );
 export const IconSliders = (p: IconProps) => (
@@ -90,6 +88,6 @@ export const IconPin = (p: IconProps) => (
 );
 export const IconChart = (p: IconProps) => (
   <svg {...base} {...p}>
-    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+    <path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6" />
   </svg>
 );

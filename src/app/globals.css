@@ -42,18 +42,19 @@ button {
 /* ---------- Revelação ao rolar (aplicada via <Reveal>) ---------- */
 .rv {
   opacity: 0;
-  transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* mesmo ritmo do app: .5s e deslocamento curto */
+  transition: opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: opacity, transform;
 }
 .rv-up {
-  transform: translateY(34px);
+  transform: translateY(12px);
 }
 .rv-left {
-  transform: translateX(-34px);
+  transform: translateX(-12px);
 }
 .rv-right {
-  transform: translateX(34px);
+  transform: translateX(12px);
 }
 .rv-scale {
   transform: scale(0.94);
