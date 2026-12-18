@@ -8,15 +8,15 @@ import { cn } from "@/lib/cn";
 /**
  * Celular tocável que reproduz as telas do app do aluno (mesmo layout, cores e ícones de luan-app).
  * Treino, Evolução e Chat funcionam ao toque; Team Luan e Mais mostram os prints reais do app.
- * Vídeos: gravações reais do Luan em public/videos/app-videos.
+ * Vídeos: gravações reais em public/videos/app-videos; luan-extensora.mp4 é o vídeo do Luan que o app usa (exemplo-exercicio.mp4).
  */
 
 type Aba = "treino" | "team" | "evolucao" | "chat" | "mais";
 
-const exercicios = [
+const exercicios: { nome: string; series: number; reps: string; descanso: number; video: string; poster: string; foco?: string }[] = [
   { nome: "Afundo com kettlebell", series: 3, reps: "12", descanso: 60, video: "/videos/app-videos/app-1.mp4", poster: "/videos/app-videos/app-1.jpg" },
   { nome: "Treino funcional", series: 4, reps: "40s", descanso: 45, video: "/videos/app-videos/app-2.mp4", poster: "/videos/app-videos/app-2.jpg" },
-  { nome: "Cadeira extensora", series: 3, reps: "15", descanso: 60, video: "/videos/app-videos/app-3.mp4", poster: "/videos/app-videos/app-3.jpg" },
+  { nome: "Cadeira extensora", series: 3, reps: "15", descanso: 60, video: "/videos/app-videos/luan-extensora.mp4", poster: "/videos/app-videos/luan-extensora.jpg", foco: "50% 22%" },
   { nome: "Circuito de agilidade", series: 4, reps: "30s", descanso: 45, video: "/videos/app-videos/app-4.mp4", poster: "/videos/app-videos/app-4.jpg" },
 ];
 
@@ -86,10 +86,10 @@ function Treino() {
         aria-label={`Ver vídeo: ${atual.nome}`}
       >
         {video ? (
-          <video key={atual.video} src={atual.video} poster={atual.poster} autoPlay muted loop playsInline className="h-full w-full object-cover" />
+          <video key={atual.video} src={atual.video} poster={atual.poster} autoPlay muted loop playsInline className="h-full w-full object-cover" style={{ objectPosition: atual.foco }} />
         ) : (
           <>
-            <Image src={atual.poster} alt="" fill sizes="280px" className="object-cover opacity-70" />
+            <Image src={atual.poster} alt="" fill sizes="280px" className="object-cover opacity-70" style={{ objectPosition: atual.foco }} />
             <span className="absolute inset-0 grid place-items-center">
               <span className="grid h-10 w-10 place-items-center rounded-full bg-lime text-onlime">
                 <Icon name="play" className="h-5 w-5" fill="currentColor" />
