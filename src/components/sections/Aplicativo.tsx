@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { whatsappLinks } from "@/lib/whatsapp";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { List, ListRow } from "@/components/ui/base";
+import { AppDemo } from "@/components/ui/AppDemo";
 
 const recursos = [
   { icon: "target", titulo: "Treino sob medida", texto: "Montado para a sua rotina e o seu objetivo." },
@@ -13,13 +13,7 @@ const recursos = [
   { icon: "chat", titulo: "Chat comigo", texto: "Dúvida sobre exercício, dor ou mudança na rotina: é só chamar." },
 ] as const;
 
-/** Telas reais do app do aluno (prints de luan-app). Nada desenhado em código. */
-const telas = [
-  { src: "/images/app/treino.jpg", alt: "Tela de treino do app: exercício, séries, repetições, carga e descanso cronometrado", legenda: "Treino do dia, com descanso cronometrado" },
-  { src: "/images/app/chat.jpg", alt: "Tela de chat do app para falar com o Luan", legenda: "Chat direto comigo" },
-] as const;
-
-/** Quem é o Luan + o aplicativo, com prints reais. */
+/** Quem é o Luan + o aplicativo (celular tocável com as telas do app). */
 export function Aplicativo() {
   return (
     <section id="sobre" className="border-y border-white/[.07] bg-ink-alt">
@@ -51,16 +45,9 @@ export function Aplicativo() {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:gap-6">
-          {telas.map((t, i) => (
-            <Reveal key={t.src} delay={i * 70} as="figure" className={i === 1 ? "mt-10" : ""}>
-              <div className="overflow-hidden rounded-block border border-white/10 bg-ink">
-                <Image src={t.src} alt={t.alt} width={294} height={637} sizes="(min-width: 1024px) 260px, 45vw" className="h-auto w-full" />
-              </div>
-              <figcaption className="mt-3 text-small text-fg-subtle">{t.legenda}</figcaption>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <AppDemo />
+        </Reveal>
       </div>
     </section>
   );
