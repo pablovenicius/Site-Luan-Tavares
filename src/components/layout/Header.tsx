@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { siteConfig, navLinks } from "@/config/site";
 import { whatsappLinks } from "@/lib/whatsapp";
@@ -13,6 +13,9 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [ativa, setAtiva] = useState("");
+  const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   // seção visível no meio da tela: marca o link correspondente
   useEffect(() => {
@@ -47,9 +50,39 @@ export function Header() {
     };
   }, [open]);
 
+  // menu mobile aberto: o resto da página sai do Tab, o foco vai para o menu e Esc fecha
+  useEffect(() => {
+    if (!open) return;
+    const fora = Array.from(document.body.children).filter(
+      (el) => el !== headerRef.current && el !== menuRef.current
+    ) as HTMLElement[];
+    fora.forEach((el) => (el.inert = true));
+    // espera o menu ficar visível antes de focar o primeiro link
+    let ativo = true;
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (ativo) menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+      })
+    );
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      ativo = false;
+      fora.forEach((el) => (el.inert = false));
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
     <>
       <header
+        ref={headerRef}
         className={cn(
           "fixed inset-x-0 top-0 z-[100] transition-colors duration-300",
           scrolled ? "border-b border-white/[.07] bg-ink/95" : "bg-transparent",
@@ -109,9 +142,11 @@ export function Header() {
               </WhatsAppButton>
             </div>
             <button
+              ref={toggleRef}
               type="button"
               aria-label={open ? "Fechar menu" : "Abrir menu"}
               aria-expanded={open}
+              aria-controls="menu-mobile"
               onClick={() => setOpen((v) => !v)}
               className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-fg md:hidden"
             >
@@ -123,6 +158,8 @@ export function Header() {
 
       {/* menu mobile em tela cheia */}
       <div
+        ref={menuRef}
+        id="menu-mobile"
         className={cn(
           "fixed inset-0 z-[99] flex flex-col justify-center bg-ink px-8 transition-[opacity,visibility] duration-300 md:hidden",
           open ? "visible opacity-100" : "invisible opacity-0"
@@ -136,7 +173,7 @@ export function Header() {
               onClick={() => setOpen(false)}
               style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
               className={cn(
-                "border-b border-white/[.07] py-5 font-serif text-4xl font-medium text-fg transition-all duration-500 focus-visible:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime",
+                "border-b border-white/[.07] py-5 font-serif text-4xl font-medium text-fg transition-[transform,opacity,color] duration-500 focus-visible:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime",
                 open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
               )}
             >

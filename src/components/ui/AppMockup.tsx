@@ -192,7 +192,7 @@ export function AppMockup({ className = "" }: { className?: string }) {
                       else v.pause();
                     }}
                     aria-label={tocando ? "Pausar vídeo" : "Reproduzir vídeo"}
-                    className="absolute inset-0 grid place-items-center"
+                    className="absolute inset-0 grid place-items-center rounded-2xl focus-visible:outline-offset-[-4px]"
                   >
                     {!tocando && (
                       <span className="grid h-12 w-12 place-items-center rounded-full bg-lime text-onlime">
