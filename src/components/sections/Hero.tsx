@@ -46,7 +46,7 @@ export function Hero() {
             </WhatsAppButton>
           </div>
 
-          <p className="mt-6 font-mono text-meta text-fg-subtle">
+          <p className="mt-6 font-mono text-meta text-fg-muted">
             Luan Tavares · Personal trainer em {siteConfig.city} · CREF {siteConfig.cref}
           </p>
         </div>
