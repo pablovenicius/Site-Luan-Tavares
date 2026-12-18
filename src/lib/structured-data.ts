@@ -33,33 +33,86 @@ export const faqItems = [
 ] as const;
 
 export function getStructuredData() {
+  const u = siteConfig.url;
+  const aracaju = { "@type": "City", name: siteConfig.city, containedInPlace: { "@type": "State", name: "Sergipe" } };
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfessionalService",
-        "@id": "#negocio",
+        "@type": "WebSite",
+        "@id": `${u}/#site`,
+        url: `${u}/`,
         name: siteConfig.brand,
-        image: `${siteConfig.url}${siteConfig.ogImage}`,
-        description: `Consultoria online de treino personalizado para todo o Brasil e atendimento presencial em ${siteConfig.city}.`,
+        inLanguage: "pt-BR",
+        publisher: { "@id": `${u}/#negocio` },
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": `${u}/#negocio`,
+        name: siteConfig.brand,
+        url: `${u}/`,
+        image: `${u}${siteConfig.ogImage}`,
+        logo: `${u}${siteConfig.logo}`,
+        description: `Personal trainer em ${siteConfig.city}. Consultoria online de treino com aplicativo próprio para todo o Brasil e atendimento presencial em ${siteConfig.city}.`,
         telephone: `+${siteConfig.whatsapp}`,
-        areaServed: siteConfig.city,
         address: {
           "@type": "PostalAddress",
           addressLocality: siteConfig.city,
           addressRegion: "SE",
           addressCountry: "BR",
         },
-        sameAs: [`https://instagram.com/${siteConfig.instagram}`],
+        areaServed: [aracaju, { "@type": "Country", name: "Brasil" }],
+        founder: { "@id": `${u}/#luan` },
+        sameAs: [siteConfig.instagramUrl],
+        knowsLanguage: "pt-BR",
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Formas de treinar",
+          itemListElement: [
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Consultoria online de treino",
+                serviceType: "Consultoria online de treino personalizado",
+                description: "Treino sob medida no aplicativo, com vídeo de cada exercício, registro de séries e carga, check-in semanal e chat com o Luan.",
+                areaServed: { "@type": "Country", name: "Brasil" },
+                provider: { "@id": `${u}/#negocio` },
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: `Personal trainer presencial em ${siteConfig.city}`,
+                serviceType: "Personal trainer",
+                description: `Sessões individuais de treino em ${siteConfig.city}, com correção da execução e ajustes conforme a evolução.`,
+                areaServed: aracaju,
+                provider: { "@id": `${u}/#negocio` },
+              },
+            },
+          ],
+        },
       },
       {
         "@type": "Person",
+        "@id": `${u}/#luan`,
         name: siteConfig.name,
         jobTitle: siteConfig.role,
-        worksFor: { "@id": "#negocio" },
+        url: `${u}/`,
+        worksFor: { "@id": `${u}/#negocio` },
+        workLocation: aracaju,
+        sameAs: [siteConfig.instagramUrl],
+        hasCredential: {
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "Registro profissional",
+          name: `CREF ${siteConfig.cref}`,
+          recognizedBy: { "@type": "Organization", name: "Conselho Regional de Educação Física" },
+        },
       },
       {
         "@type": "FAQPage",
+        "@id": `${u}/#duvidas`,
         mainEntity: faqItems.map((item) => ({
           "@type": "Question",
           name: item.pergunta,

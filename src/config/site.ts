@@ -9,7 +9,7 @@ export const siteConfig = {
   // SEO
   title: "Consultoria Online de Treino | Luan Tavares – Personal Trainer em Aracaju",
   description:
-    "Consultoria online de treino personalizado com aplicativo próprio, para qualquer cidade do Brasil, com o personal trainer Luan Tavares. Também atende presencial em Aracaju. Fale no WhatsApp.",
+    "Personal trainer em Aracaju, CREF 004777-G/SE. Consultoria online com treino no app, vídeos e chat, para todo o Brasil, e treino presencial em Aracaju.",
   // Endereço público do site, sem barra no fim.
   // Quando houver domínio próprio, defina NEXT_PUBLIC_SITE_URL na Vercel (ex.: https://www.luantavares.com.br).
   // Até lá, usa o endereço de produção que a própria Vercel informa no build.
@@ -29,6 +29,13 @@ export const siteConfig = {
   whatsappDisplay: "(79) 99151-6767",
   instagram: "luantavarespersonal",
   instagramUrl: "https://instagram.com/luantavarespersonal",
+
+  // Funil do app (tabela "leads"): o formulário de contato grava aqui antes de abrir o WhatsApp.
+  // Chave publicável (pública por definição); a regra do banco só permite criar contato novo.
+  leadsApi: {
+    url: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://gjtlerpffeidzfwkbtrm.supabase.co",
+    key: process.env.NEXT_PUBLIC_SUPABASE_KEY ?? "sb_publishable_a0Be8r4FP_I83rWECbE2Fw_wP4ipiVw",
+  },
 
   // Ativos
   logo: "/images/logo-luan-tavares-hd.webp", // logo completa (4311×2187, fundo transparente)

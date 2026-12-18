@@ -11,3 +11,10 @@ export function trackWhatsAppClick(secao: string): void {
   window.gtag?.("event", "whatsapp_click", { secao });
   window.fbq?.("trackCustom", "WhatsAppClick", { secao });
 }
+
+/** Contato salvo pelo formulário (vira lead no painel do Luan). */
+export function trackLead(modalidade: string): void {
+  if (typeof window === "undefined") return;
+  window.gtag?.("event", "generate_lead", { modalidade });
+  window.fbq?.("track", "Lead", { content_name: modalidade });
+}

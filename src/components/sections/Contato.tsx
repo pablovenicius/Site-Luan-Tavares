@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { siteConfig } from "@/config/site";
 import { buildContactMessage, buildWhatsAppUrl, whatsappLinks } from "@/lib/whatsapp";
+import { trackLead, trackWhatsAppClick } from "@/lib/analytics";
 import { IconInstagram, IconWhatsApp } from "@/components/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
@@ -12,25 +13,46 @@ const modalidades = ["Consultoria online", "Personal presencial (Aracaju)", "Ain
 const campo =
   "min-h-[52px] w-full rounded-xl border border-white/[.14] bg-ink px-4 text-base text-fg outline-none transition-colors placeholder:text-fg-faint focus:border-lime";
 
+type Estado = "livre" | "enviando" | "salvo" | "falhou";
+
+/** Grava o contato no funil do app (tabela leads). Mesma regra do formulário "Quero treinar" do app. */
+async function salvarLead(nome: string, whatsapp: string, objetivo: string, modalidade: string): Promise<boolean> {
+  const { url, key } = siteConfig.leadsApi;
+  const goal = [modalidade, objetivo].filter(Boolean).join(": ").slice(0, 300);
+  try {
+    const r = await fetch(`${url}/rest/v1/leads`, {
+      method: "POST",
+      headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ name: nome, whatsapp, goal: goal || null, source: "site" }),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
 export function Contato() {
   const [nome, setNome] = useState("");
+  const [whats, setWhats] = useState("");
   const [objetivo, setObjetivo] = useState("");
   const [modalidade, setModalidade] = useState(modalidades[0] ?? "");
+  const [isca, setIsca] = useState("");
   const [erro, setErro] = useState("");
-  const [ok, setOk] = useState(false);
+  const [estado, setEstado] = useState<Estado>("livre");
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  const linkConversa = buildWhatsAppUrl(buildContactMessage(nome.trim() || "visitante do site", objetivo.trim() || "começar a treinar", modalidade));
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!nome.trim()) return (setOk(false), setErro("Por favor, informe o seu nome."));
-    if (!objetivo.trim()) return (setOk(false), setErro("Conte rapidamente qual é o seu objetivo."));
+    if (isca) return setEstado("salvo"); // campo-isca: robôs preenchem, pessoas não
+    if (nome.trim().length < 2) return setErro("Informe o seu nome.");
+    if (whats.replace(/\D/g, "").length < 10) return setErro("Informe o WhatsApp com DDD.");
 
-    setOk(true);
-    setErro("Tudo certo! Abrindo o WhatsApp…");
-    window.open(
-      buildWhatsAppUrl(buildContactMessage(nome.trim(), objetivo.trim(), modalidade)),
-      "_blank",
-      "noopener"
-    );
+    setErro("");
+    setEstado("enviando");
+    const ok = await salvarLead(nome.trim(), whats.trim(), objetivo.trim(), modalidade);
+    setEstado(ok ? "salvo" : "falhou");
+    if (ok) trackLead(modalidade);
   }
 
   return (
@@ -41,29 +63,33 @@ export function Contato() {
             Me conta o seu <span className="text-lime">objetivo.</span>
           </h2>
           <p className="mb-8 max-w-[46ch] text-lead text-fg-muted">
-            Diga o que você quer conquistar e como prefere treinar, online ou presencial em Aracaju. Eu
-            respondo pelo WhatsApp e passo os planos na conversa.
+            Deixe seu nome e WhatsApp e eu chamo você para conversar sobre o objetivo, a rotina e os planos. Se
+            preferir, chame direto.
           </p>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
-            <WhatsAppButton href={whatsappLinks.online} section="cta-final" size="lg" arrow className="w-full sm:w-auto">
-              Chamar no WhatsApp
-            </WhatsAppButton>
-            <a
-              href={siteConfig.instagramUrl}
-              target="_blank"
-              rel="noopener"
-              className="group inline-flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-full border border-white/20 px-7 sm:w-auto text-base font-semibold text-fg transition-colors duration-200 hover:border-lime/70"
-            >
-              <IconInstagram className="h-5 w-5 text-lime" />
-              Instagram
-            </a>
-          </div>
+          <WhatsAppButton
+            href={whatsappLinks.online}
+            section="cta-final"
+            variant="outline"
+            size="lg"
+            arrow
+            className="w-full sm:w-auto"
+          >
+            Chamar no WhatsApp
+          </WhatsAppButton>
 
           <ul className="mt-8 grid gap-1 text-body">
-            <li className="flex items-center gap-3 text-fg-muted">
-              <IconWhatsApp className="h-5 w-5 text-lime" />
-              {siteConfig.whatsappDisplay}
+            <li>
+              <a
+                href={whatsappLinks.geral}
+                target="_blank"
+                rel="noopener"
+                onClick={() => trackWhatsAppClick("contato-numero")}
+                className="flex min-h-[44px] items-center gap-3 text-fg-muted transition-colors hover:text-lime"
+              >
+                <IconWhatsApp className="h-5 w-5 text-lime" />
+                {siteConfig.whatsappDisplay}
+              </a>
             </li>
             <li>
               <a
@@ -81,71 +107,112 @@ export function Contato() {
         </Reveal>
 
         <Reveal delay={150}>
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="grid gap-5 rounded-block border border-white/10 bg-ink-card p-6 sm:p-8"
-          >
-            <p className="font-display text-title font-medium text-fg">
-              Prefere mandar por aqui?
-            </p>
-
-            <label className="grid gap-2 text-small font-semibold text-fg">
-              Seu nome
-              <input
-                name="nome"
-                autoComplete="name"
-                value={nome}
-                onChange={(e) => (setNome(e.target.value), setErro(""))}
-                className={campo}
-              />
-            </label>
-
-            <label className="grid gap-2 text-small font-semibold text-fg">
-              Seu objetivo
-              <input
-                name="objetivo"
-                placeholder="Ex.: ganhar massa"
-                value={objetivo}
-                onChange={(e) => (setObjetivo(e.target.value), setErro(""))}
-                className={campo}
-              />
-            </label>
-
-            <label className="grid gap-2 text-small font-semibold text-fg">
-              Modalidade de interesse
-              <select
-                name="modalidade"
-                value={modalidade}
-                onChange={(e) => setModalidade(e.target.value)}
-                className={campo}
-              >
-                {modalidades.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <p
-              role="status"
-              aria-live="polite"
-              className={`min-h-[20px] text-small font-semibold ${ok ? "text-lime" : "text-danger"}`}
+          {estado === "salvo" ? (
+            <div role="status" className="grid gap-4 rounded-block border border-lime/40 bg-ink-card p-6 sm:p-8">
+              <p className="font-display text-title font-medium text-fg">Recebi o seu contato.</p>
+              <p className="text-body text-fg-muted">
+                Vou chamar você no WhatsApp {whats.trim() && <span className="font-mono text-fg">{whats.trim()}</span>}{" "}
+                para conversar. Se quiser adiantar, mande uma mensagem agora.
+              </p>
+              <WhatsAppButton href={linkConversa} section="contato-apos-envio" arrow className="w-full">
+                Abrir o WhatsApp
+              </WhatsAppButton>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="grid gap-5 rounded-block border border-white/10 bg-ink-card p-6 sm:p-8"
             >
-              {erro}
-            </p>
+              <p className="font-display text-title font-medium text-fg">Quero que o Luan me chame</p>
 
-            <button
-              type="submit"
-              className="min-h-[56px] rounded-full bg-lime px-8 text-base font-semibold text-onlime transition-[background-color,transform] hover:bg-lime-soft active:translate-y-px"
-            >
-              Enviar pelo WhatsApp
-            </button>
-            <p className="text-meta text-fg-subtle">
-              O WhatsApp abre com a mensagem pronta. Nenhum dado é armazenado neste site.
-            </p>
-          </form>
+              <label className="grid gap-2 text-small font-semibold text-fg">
+                Seu nome
+                <input
+                  name="nome"
+                  autoComplete="name"
+                  maxLength={120}
+                  value={nome}
+                  onChange={(e) => (setNome(e.target.value), setErro(""))}
+                  className={campo}
+                />
+              </label>
+
+              <label className="grid gap-2 text-small font-semibold text-fg">
+                WhatsApp com DDD
+                <input
+                  name="whatsapp"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="(79) 99999-9999"
+                  value={whats}
+                  onChange={(e) => (setWhats(e.target.value), setErro(""))}
+                  className={campo}
+                />
+              </label>
+
+              <label className="grid gap-2 text-small font-semibold text-fg">
+                <span>
+                  Seu objetivo <span className="font-normal text-fg-subtle">(opcional)</span>
+                </span>
+                <input
+                  name="objetivo"
+                  maxLength={200}
+                  placeholder="Ex.: perder peso, ganhar massa"
+                  value={objetivo}
+                  onChange={(e) => setObjetivo(e.target.value)}
+                  className={campo}
+                />
+              </label>
+
+              <label className="grid gap-2 text-small font-semibold text-fg">
+                Como quer treinar
+                <select name="modalidade" value={modalidade} onChange={(e) => setModalidade(e.target.value)} className={campo}>
+                  {modalidades.map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <div aria-hidden="true" className="hidden">
+                <label>
+                  Site
+                  <input tabIndex={-1} autoComplete="off" value={isca} onChange={(e) => setIsca(e.target.value)} />
+                </label>
+              </div>
+
+              <p role="status" aria-live="polite" className="min-h-[20px] text-small font-semibold text-danger">
+                {estado === "falhou" ? "" : erro}
+              </p>
+
+              {estado === "falhou" && (
+                <div role="alert" className="-mt-3 grid gap-3">
+                  <p className="text-small text-fg-muted">
+                    Não consegui registrar agora. Mande pelo WhatsApp, a mensagem já vai pronta.
+                  </p>
+                  <WhatsAppButton href={linkConversa} section="contato-falha" arrow className="w-full">
+                    Enviar pelo WhatsApp
+                  </WhatsAppButton>
+                </div>
+              )}
+
+              {estado !== "falhou" && (
+                <button
+                  type="submit"
+                  disabled={estado === "enviando"}
+                  className="min-h-[56px] rounded-full bg-lime px-8 text-base font-semibold text-onlime transition-[background-color,transform] hover:bg-lime-soft active:translate-y-px disabled:opacity-60"
+                >
+                  {estado === "enviando" ? "Enviando…" : "Quero que o Luan me chame"}
+                </button>
+              )}
+              <p className="text-meta text-fg-subtle">
+                Seu nome e WhatsApp vão só para o Luan, para ele responder você. Nada é publicado.
+              </p>
+            </form>
+          )}
         </Reveal>
       </div>
     </section>

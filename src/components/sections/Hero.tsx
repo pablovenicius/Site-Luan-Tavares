@@ -47,7 +47,7 @@ export function Hero() {
           </div>
 
           <p className="mt-6 font-mono text-meta text-fg-subtle">
-            Luan Tavares · CREF {siteConfig.cref}
+            Luan Tavares · Personal trainer em {siteConfig.city} · CREF {siteConfig.cref}
           </p>
         </div>
       </div>

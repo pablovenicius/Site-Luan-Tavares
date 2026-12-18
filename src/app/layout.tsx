@@ -38,14 +38,14 @@ export const metadata: Metadata = {
     url: "/",
     siteName: siteConfig.brand,
     locale: "pt_BR",
-    title: siteConfig.brand,
-    description:
-      "Consultoria online com aplicativo personalizado e treino presencial em Aracaju. Planejamento, acompanhamento e evolução consistente.",
+    title: siteConfig.title,
+    description: siteConfig.description,
     images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.brand }],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.brand,
+    title: siteConfig.title,
+    description: siteConfig.description,
     images: [siteConfig.ogImage],
   },
 };
