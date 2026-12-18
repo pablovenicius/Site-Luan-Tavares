@@ -64,101 +64,20 @@ button {
   transform: none;
 }
 
-/* ---------- Foto: revelação em cortina + zoom suave ---------- */
-.ph {
-  clip-path: inset(0 0 0 0 round 20px);
-}
-.ph-js {
-  clip-path: inset(100% 0 0 0 round 20px);
-  transition: clip-path 1.2s cubic-bezier(0.7, 0, 0.2, 1);
-}
-.ph-js.ph-in {
-  clip-path: inset(0 0 0 0 round 20px);
-}
-.ph-js .ph-img {
-  transform: scale(1.3);
-  transition: transform 1.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.ph-js.ph-in .ph-img {
-  transform: scale(1.02);
-}
-.ph-js.ph-in:hover .ph-img {
-  transform: scale(1.08);
-  transition-duration: 1.2s;
-}
-
-/* ---------- Spotlight que segue o cursor ---------- */
-.spot {
-  position: relative;
-}
-.spot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s;
-  background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(168, 255, 31, 0.13),
-    transparent 65%
-  );
-}
-.spot:hover::before {
-  opacity: 1;
-}
-
-/* No toque (celular) não existe hover: desliga o brilho preso do cursor */
-@media (hover: none) {
-  .spot::before {
-    display: none;
-  }
-}
-
-/* ---------- Visual tech ---------- */
-.bg-grid {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-
-/* Grão sutil para dar profundidade aos fundos escuros */
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .rv,
-  .ph-js,
-  .ph-js .ph-img {
+  .rv {
     transition: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
   }
-  .animate-scan,
-  .animate-shine,
-  .animate-marquee,
-  .animate-floaty,
-  .animate-word-up,
   .animate-fade-up {
     animation: none !important;
   }
 }
 
 /* Títulos grandes: tracking fechado só em display */
-h1.font-serif,
-h2.font-serif {
+h1.font-display,
+h2.font-display {
   letter-spacing: -0.02em;
 }

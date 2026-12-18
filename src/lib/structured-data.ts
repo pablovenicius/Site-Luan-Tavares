@@ -4,12 +4,12 @@ export const faqItems = [
   {
     pergunta: "Como funciona a consultoria online?",
     resposta:
-      "Você recebe o treino personalizado em um aplicativo próprio, com vídeos demonstrativos, orientações para treinar com segurança e acompanhamento à distância.",
+      "Primeiro você responde uma avaliação sobre objetivo, rotina e histórico. Com isso eu monto o seu treino e ele aparece no meu aplicativo. Toda semana você faz um check-in rápido, e eu ajusto o treino conforme a sua resposta.",
   },
   {
     pergunta: "Como é o aplicativo?",
     resposta:
-      "É um aplicativo personalizado para o seu treino. Você consulta os exercícios no celular, com vídeos demonstrativos, e treina onde estiver com mais segurança.",
+      "É o aplicativo onde fica o seu treino. Cada exercício tem vídeo, você marca as séries e a carga, o descanso é cronometrado e a sua evolução aparece em gráfico. Dúvidas você manda pelo chat, direto para mim.",
   },
   {
     pergunta: "Como funciona o acompanhamento presencial?",

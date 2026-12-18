@@ -173,7 +173,7 @@ export function Header() {
               onClick={() => setOpen(false)}
               style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
               className={cn(
-                "border-b border-white/[.07] py-5 font-serif text-4xl font-medium text-fg transition-[transform,opacity,color] duration-500 focus-visible:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime",
+                "border-b border-white/[.07] py-5 font-display text-h3 font-medium text-fg transition-[transform,opacity,color] duration-500 focus-visible:text-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime",
                 open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
               )}
             >

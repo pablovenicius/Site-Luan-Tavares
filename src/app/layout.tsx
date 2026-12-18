@@ -14,14 +14,14 @@ const display = Space_Grotesk({
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
   variable: "--font-jakarta",
   display: "swap",
 });
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500"],
   variable: "--font-mono",
   display: "swap",
 });
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="min-h-screen overflow-x-hidden bg-ink font-sans text-[17px] leading-[1.65] text-fg-muted antialiased">
+      <body className="min-h-screen overflow-x-hidden bg-ink font-sans text-lead text-fg-muted antialiased">
         <a
           href="#conteudo"
           className="sr-only z-[200] rounded-full bg-lime px-5 py-3 font-semibold text-onlime focus:not-sr-only focus:fixed focus:left-4 focus:top-2"

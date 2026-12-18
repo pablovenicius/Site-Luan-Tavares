@@ -29,7 +29,7 @@ await send('Page.enable');
 await send('Page.navigate', { url });
 await sleep(5000);
 // Rola até o fim devagar para disparar as animações de entrada, depois volta ao topo.
-await evalJs(`(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=${Math.round(H * 0.6)}){scrollTo(0,y);await new Promise(r=>setTimeout(r,250));}scrollTo(0,0);await new Promise(r=>setTimeout(r,800));})()`);
+await evalJs(`(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=${Math.round(H * 0.6)}){scrollTo(0,y);await new Promise(r=>setTimeout(r,250));}await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,8000);})));scrollTo(0,0);await new Promise(r=>setTimeout(r,800));const st=document.createElement('style');st.textContent='header{position:absolute!important}a[data-wa=flutuante],div.fixed.bottom-0{display:none!important}';document.head.appendChild(st);await new Promise(r=>setTimeout(r,300));})()`);
 const full = await evalJs('document.documentElement.scrollHeight');
 const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: W, height: full, scale: 1 } });
 writeFileSync(out, Buffer.from(shot.result.data, 'base64'));

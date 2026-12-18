@@ -1,45 +1,35 @@
+import Image from "next/image";
 import { siteConfig } from "@/config/site";
-import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
-const ratios = ["4/5", "3/4", "3/4", "3/4", "3/4", "3/4"];
-const speeds = [0.08, 0.16, 0.1, 0.14, 0.08, 0.16];
-const legendasPadrao = ["Luan", "Luan treinando", "Com aluno", "Com aluna", "Treino na prática", "Resultado"];
-const VAGAS = 6;
-
-/** Mostra até 6 vagas de foto. Vagas sem foto exibem a marca, prontas para receber as imagens. */
+/** Fotos reais do Luan com alunos: mesmo formato, sem parallax, sem cortina, sem degradê por cima. */
 export function Galeria() {
   const fotos = siteConfig.photos.galeria;
-  const total = Math.max(VAGAS, fotos.length);
 
   return (
-    <section id="fotos" className="mx-auto max-w-[1240px] px-5 pb-[clamp(52px,8vw,116px)]">
-      <Reveal className="mb-9 max-w-[720px] sm:mb-12">
-        <SectionLabel index="04">Fotos</SectionLabel>
-        <h2 className="font-serif text-[clamp(30px,4.2vw,54px)] font-medium leading-[1.06] text-fg">
+    <section id="fotos" className="mx-auto max-w-[1240px] px-5 pb-16 md:pb-24">
+      <Reveal className="mb-10 max-w-[640px] md:mb-12">
+        <SectionLabel>Fotos</SectionLabel>
+        <h2 className="font-display text-h3 font-medium text-fg md:text-h2">
           Luan e seus <span className="text-lime">alunos.</span>
         </h2>
       </Reveal>
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
-        {Array.from({ length: total }).map((_, i) => {
-          const f = fotos[i];
-          const legenda = f?.legenda ?? legendasPadrao[i] ?? "Treino";
-          return (
-            <Photo
-              key={f?.src ?? `vaga-${i}`}
-              src={f?.src ?? null}
-              alt={f?.alt ?? legenda}
-              ratio={ratios[i % ratios.length] ?? "4/5"}
-              speed={speeds[i % speeds.length] ?? 0.1}
-              className=""
-            >
-              <span className="absolute bottom-3 left-4 right-4 text-[14px] font-semibold leading-snug text-white [text-shadow:0_1px_8px_rgba(0,0,0,.7)]">
-                {legenda}
-              </span>
-            </Photo>
-          );
-        })}
+
+      <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+        {fotos.map((f, i) => (
+          <Reveal key={f.src} delay={(i % 3) * 60}>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-card border border-white/10 bg-ink-card">
+              <Image
+                src={f.src}
+                alt={f.alt}
+                fill
+                sizes="(min-width: 1024px) 380px, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

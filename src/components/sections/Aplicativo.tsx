@@ -1,70 +1,65 @@
+import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { whatsappLinks } from "@/lib/whatsapp";
-import { IconChat, IconGlobe, IconPlay, IconSliders } from "@/components/icons";
-import { AppMockup } from "@/components/ui/AppMockup";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { Spot } from "@/components/ui/Spot";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { List, ListRow } from "@/components/ui/base";
 
 const recursos = [
-  { Icon: IconSliders, titulo: "Treino sob medida", texto: "Montado para a sua rotina e o seu objetivo." },
-  { Icon: IconPlay, titulo: "Vídeos dos exercícios", texto: "Execução correta antes de cada movimento." },
-  { Icon: IconChat, titulo: "Acompanhamento direto", texto: "Ajustes comigo, conforme a sua evolução." },
-  { Icon: IconGlobe, titulo: "Treine onde estiver", texto: "Academia, casa ou viagem: tudo no celular." },
+  { icon: "target", titulo: "Treino sob medida", texto: "Montado para a sua rotina e o seu objetivo." },
+  { icon: "play", titulo: "Vídeo de cada exercício", texto: "Você vê a execução antes de fazer a série." },
+  { icon: "dumbbell", titulo: "Séries e carga registradas", texto: "Marque cada série feita e acompanhe a sua evolução." },
+  { icon: "chat", titulo: "Chat comigo", texto: "Dúvida sobre exercício, dor ou mudança na rotina: é só chamar." },
 ] as const;
 
-/** Resumo: quem é o Luan + o aplicativo (celular interativo). */
+/** Telas reais do app do aluno (prints de luan-app). Nada desenhado em código. */
+const telas = [
+  { src: "/images/app/treino.jpg", alt: "Tela de treino do app: exercício, séries, repetições, carga e descanso cronometrado", legenda: "Treino do dia, com descanso cronometrado" },
+  { src: "/images/app/chat.jpg", alt: "Tela de chat do app para falar com o Luan", legenda: "Chat direto comigo" },
+] as const;
+
+/** Quem é o Luan + o aplicativo, com prints reais. */
 export function Aplicativo() {
   return (
-    <section id="sobre" className="relative isolate overflow-hidden border-y border-white/[.06] bg-ink-alt">
-      <div className="mx-auto grid max-w-[1240px] items-center gap-x-20 gap-y-9 px-5 py-[clamp(52px,8vw,116px)] lg:grid-cols-[.8fr_1.2fr]">
-        <Reveal variant="scale" className="max-lg:order-2 lg:order-1">
-          <div className="mx-auto max-w-[300px] sm:max-w-none">
-            <AppMockup />
-          </div>
-        </Reveal>
-
-        <div className="max-lg:contents lg:order-2">
-          <Reveal className="max-lg:order-1">
-            <SectionLabel index="01">Sobre</SectionLabel>
-            <h2 className="mb-5 font-serif text-[clamp(30px,4.2vw,54px)] font-medium leading-[1.06] text-fg">
-              Mais do que passar exercícios, <span className="text-lime">acompanho o seu processo.</span>
+    <section id="sobre" className="border-y border-white/[.07] bg-ink-alt">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-x-20 gap-y-12 px-5 py-16 md:py-24 lg:grid-cols-[1.1fr_.9fr]">
+        <div>
+          <Reveal>
+            <SectionLabel>Sobre</SectionLabel>
+            <h2 className="font-display text-h3 font-medium text-fg md:text-h2">
+              Sou o Luan. Seu treino fica <span className="text-lime">no meu app.</span>
             </h2>
-            <p className="mb-8 max-w-[54ch] text-lg max-lg:mb-0 leading-relaxed text-fg-muted">
-              Sou o Luan, personal trainer em {siteConfig.city} e também o seu treinador online. Você treina
-              pelo meu <strong className="font-bold text-fg">aplicativo personalizado</strong>, com vídeos
-              e acompanhamento do início ao fim. Se preferir, também atendo presencial.
+            <p className="mt-5 max-w-[56ch] text-lead text-fg-muted">
+              Sou personal trainer em {siteConfig.city}, CREF {siteConfig.cref}. Na consultoria online, você recebe o
+              treino no aplicativo e eu acompanho de perto: vejo o que você registra e ajusto quando precisa.
             </p>
           </Reveal>
 
-          <div className="mb-8 grid grid-cols-2 gap-3 max-lg:order-3 max-lg:mb-0 sm:gap-4">
-            {recursos.map(({ Icon, titulo, texto }, i) => (
-              <Reveal key={titulo} delay={i * 90} className="h-full">
-                <Spot
-                  as="div"
-                  className="group h-full rounded-2xl border border-white/[.09] bg-ink/70 p-4 transition-colors duration-300 hover:border-lime/40 sm:p-5"
-                >
-                  <span className="mb-3 grid h-10 w-10 place-items-center rounded-xl border border-lime/25 bg-lime/10 text-lime  sm:mb-4 sm:h-11 sm:w-11">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mb-1 text-[15px] font-bold leading-snug text-fg sm:text-[16px]">{titulo}</h3>
-                  <p className="text-[13.5px] leading-relaxed text-fg-subtle sm:text-[14.5px]">{texto}</p>
-                </Spot>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal delay={200} className="max-lg:order-4">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-              <WhatsAppButton href={whatsappLinks.online} section="sobre" arrow className="w-full sm:w-auto">
-                Quero a consultoria online
-              </WhatsAppButton>
-              <p className="font-mono text-[12px] text-fg-subtle">
-                CREF {siteConfig.cref} · {siteConfig.city}
-              </p>
-            </div>
+          <Reveal className="mt-8">
+            <List>
+              {recursos.map((r) => (
+                <ListRow key={r.titulo} icon={r.icon} title={r.titulo} desc={r.texto} />
+              ))}
+            </List>
           </Reveal>
+
+          <Reveal className="mt-8">
+            <WhatsAppButton href={whatsappLinks.online} section="sobre" arrow className="w-full sm:w-auto">
+              Quero a consultoria online
+            </WhatsAppButton>
+          </Reveal>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 sm:gap-6">
+          {telas.map((t, i) => (
+            <Reveal key={t.src} delay={i * 70} as="figure" className={i === 1 ? "mt-10" : ""}>
+              <div className="overflow-hidden rounded-block border border-white/10 bg-ink">
+                <Image src={t.src} alt={t.alt} width={294} height={637} sizes="(min-width: 1024px) 260px, 45vw" className="h-auto w-full" />
+              </div>
+              <figcaption className="mt-3 text-small text-fg-subtle">{t.legenda}</figcaption>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
