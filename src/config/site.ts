@@ -10,8 +10,15 @@ export const siteConfig = {
   title: "Consultoria Online de Treino | Luan Tavares – Personal Trainer em Aracaju",
   description:
     "Consultoria online de treino personalizado com aplicativo próprio, para qualquer cidade do Brasil, com o personal trainer Luan Tavares. Também atende presencial em Aracaju. Fale no WhatsApp.",
-  // Domínio final de produção. Defina NEXT_PUBLIC_SITE_URL na hospedagem (ou troque aqui).
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.seudominio.com.br",
+  // Endereço público do site, sem barra no fim.
+  // Quando houver domínio próprio, defina NEXT_PUBLIC_SITE_URL na Vercel (ex.: https://www.luantavares.com.br).
+  // Até lá, usa o endereço de produção que a própria Vercel informa no build.
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://site-luan-tavares.vercel.app")
+  ).replace(/\/$/, ""),
 
   // Atendimento
   city: "Aracaju",

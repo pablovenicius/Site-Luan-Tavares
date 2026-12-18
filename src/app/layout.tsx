@@ -31,9 +31,12 @@ export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,
   robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },
   openGraph: {
     type: "website",
+    url: "/",
+    siteName: siteConfig.brand,
     locale: "pt_BR",
     title: siteConfig.brand,
     description:
