@@ -85,11 +85,11 @@ export function Header() {
       {/* bloco branco da logo: na abertura é o quadrado do centro, sobre o vídeo */}
       <a href="#topo" aria-label={`${siteConfig.brand}, início`} className="lt-logo block overflow-hidden border-b border-r border-fg/10 bg-ink">
         <Image
-          src="/images/logo-luan-tavares-claro-1000.webp"
+          src="/images/logo-luan-tavares-claro-1600.webp"
           unoptimized
           alt={siteConfig.brand}
-          width={1000}
-          height={507}
+          width={1600}
+          height={789}
           sizes="(min-width: 768px) 440px, 76vw"
           priority
           className="lt-logo-img"

@@ -217,20 +217,20 @@ export function AppDemo() {
         </div>
       </div>
 
-      <figcaption className="mt-5 w-full max-w-[340px] text-center">
-        <p aria-live="polite" className="min-h-[3.1em] text-body font-medium leading-snug text-onlime">
-          {tourAtivo && <span className="mr-2 font-mono text-meta">{passo + 1}/{TOUR.length}</span>}
+      <figcaption className="mt-4 w-full text-center">
+        <p aria-live="polite" className="min-h-[3.1em] text-[26px] font-medium leading-[1.2] text-onlime lg:text-[19px] lg:leading-snug">
+          {tourAtivo && <span className="mr-2 font-mono text-[18px] lg:text-meta">{passo + 1}/{TOUR.length}</span>}
           {legenda}
         </p>
-        <div className="mt-1 flex items-center justify-center gap-4 font-mono text-meta text-onlime/75">
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 font-mono text-[17px] text-onlime/75 lg:text-meta">
           <span>Demonstração · dados de exemplo</span>
           {tourAtivo ? (
-            <button type="button" onClick={encerrarTour} className="min-h-[44px] font-sans text-small font-semibold text-onlime underline underline-offset-4">
+            <button type="button" onClick={encerrarTour} className="min-h-[44px] font-sans text-[20px] font-semibold text-onlime underline underline-offset-4 lg:text-small">
               Pular tour
             </button>
           ) : (
             tourFeito && (
-              <button type="button" onClick={() => setPasso(0)} className="min-h-[44px] font-sans text-small font-semibold text-onlime underline underline-offset-4">
+              <button type="button" onClick={() => setPasso(0)} className="min-h-[44px] font-sans text-[20px] font-semibold text-onlime underline underline-offset-4 lg:text-small">
                 Ver o tour de novo
               </button>
             )
@@ -253,7 +253,7 @@ function Barra({ voltar }: { voltar?: () => void }) {
       ) : (
         <span className="w-8" />
       )}
-      <Image src="/images/logo-luan-tavares-claro-hd.webp" alt="" width={720} height={365} sizes="60px" className="h-7 w-auto" />
+      <Image src="/images/logo-luan-tavares-claro-1600.webp" alt="" width={1600} height={789} unoptimized className="h-7 w-auto" />
       {voltar ? (
         <span className="w-8" />
       ) : (
