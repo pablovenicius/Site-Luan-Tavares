@@ -6,8 +6,10 @@
 :root {
   --hdr: 56px;
   --logo-w: 112px;
-  /* altura do vídeo depois da abertura: no celular, o vídeo vertical inteiro (9:16), sem cortar rosto */
-  --faixa: min(calc(100vw * 16 / 9), calc(100svh - var(--hdr)));
+  /* painel do app à esquerda (mesmo desenho no celular e no computador). No celular o vídeo ocupa o alto da coluna
+     da direita e o título fica embaixo dele, tudo na primeira tela; no computador o vídeo vai na altura toda. */
+  --faixa: calc((100svh - var(--hdr)) * 0.64);
+  --painel: 48vw;
   --ease-abertura: cubic-bezier(0.76, 0, 0.24, 1);
 }
 @media (min-width: 768px) {
@@ -16,14 +18,9 @@
     --logo-w: 148px;
   }
 }
-@media (min-width: 768px) {
-  :root {
-    --faixa: calc(100vw * 9 / 16); /* tablet: vídeo deitado inteiro */
-  }
-}
 @media (min-width: 1024px) {
   :root {
-    /* computador: o vídeo ocupa a altura toda da tela na metade da direita; o painel do app não muda */
+    --painel: 40vw;
     --faixa: calc(100svh - var(--hdr));
   }
 }
@@ -151,17 +148,11 @@ html[data-intro] .lt-logo-rodape {
 .lt-faixa {
   position: absolute;
   top: var(--hdr);
-  left: 0;
-  width: 100%;
+  left: var(--painel);
+  width: calc(100% - var(--painel));
   height: var(--faixa);
   transition: top 1s var(--ease-abertura), left 1s var(--ease-abertura), width 1s var(--ease-abertura),
     height 1s var(--ease-abertura);
-}
-@media (min-width: 1024px) {
-  .lt-faixa {
-    left: 40vw;
-    width: 60vw;
-  }
 }
 html[data-intro] .lt-faixa {
   top: 0;

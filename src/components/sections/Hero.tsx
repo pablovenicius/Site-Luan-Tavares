@@ -3,6 +3,7 @@ import { whatsappLinks } from "@/lib/whatsapp";
 import { HeroVideo } from "@/components/ui/HeroVideo";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { AppDemo } from "@/components/ui/AppDemo";
+import { Encaixe } from "@/components/ui/Encaixe";
 import { Icon } from "@/components/icon-app";
 
 /**
@@ -19,15 +20,22 @@ export function Hero() {
         <HeroVideo />
       </div>
 
-      {/* título e ações */}
-      <div className="relative px-5 pb-12 pt-[calc(var(--hdr)+var(--faixa)+28px)] md:px-8 lg:ml-[40vw] lg:flex lg:min-h-[100svh] lg:flex-col lg:pb-8 lg:pt-[calc(var(--hdr)+var(--faixa)+32px)]">
-        <div className="lt-entra">
-          <h1 className="font-display text-[44px] font-medium leading-[1] tracking-[-0.035em] text-fg sm:text-mega">
-            Treino montado por mim, <span className="bg-lime box-decoration-clone px-1.5 text-onlime">no seu celular.</span>
+      {/* título: no celular fica na coluna da direita, embaixo do vídeo, fechando a primeira tela */}
+      <div className="relative">
+        <div className="ml-[var(--painel)] flex h-[100svh] flex-col px-4 pb-4 pt-[calc(var(--hdr)+var(--faixa)+16px)] md:px-6 lg:ml-[40vw] lg:h-auto lg:px-8 lg:pb-0 lg:pt-[calc(var(--hdr)+var(--faixa)+32px)]">
+          <h1 className="lt-entra font-display text-[clamp(28px,9vw,56px)] font-medium leading-[1.02] tracking-[-0.035em] text-fg lg:text-mega">
+            Treino montado por mim, <span className="bg-lime box-decoration-clone px-1 text-onlime">no seu celular.</span>
           </h1>
+          <a
+            href="#sobre"
+            className="lt-entra mt-auto flex items-center justify-between border-t border-fg/15 pt-3 text-meta font-medium text-fg lg:hidden"
+          >
+            Role para conhecer
+            <Icon name="arrow" className="h-4 w-4 rotate-90" />
+          </a>
         </div>
 
-        <div className="lt-entra mt-8 flex flex-col gap-6 lg:mt-10">
+        <div className="lt-entra flex flex-col gap-6 px-5 pb-12 pt-8 md:px-8 lg:ml-[40vw] lg:pb-8 lg:pt-10">
           <div>
             <p className="max-w-[44ch] text-lead text-fg-muted">
               Consultoria online para todo o Brasil, com o treino no meu aplicativo. Em {siteConfig.city}, também atendo
@@ -50,30 +58,31 @@ export function Hero() {
               Presencial em {siteConfig.city}
             </WhatsAppButton>
           </div>
+          <a
+            href="#sobre"
+            className="hidden items-center justify-between border-t border-fg/15 pt-4 text-body font-medium text-fg transition-colors hover:text-lime-ink lg:flex"
+          >
+            Role para conhecer
+            <Icon name="arrow" className="h-4 w-4 rotate-90" />
+          </a>
         </div>
-
-        <a
-          href="#sobre"
-          className="lt-entra mt-8 hidden items-center justify-between border-t border-fg/15 pt-4 text-body font-medium text-fg transition-colors hover:text-lime-ink lg:flex"
-        >
-          Role para conhecer
-          <Icon name="arrow" className="h-4 w-4 rotate-90" />
-        </a>
       </div>
 
       {/* painel lima com o app: desce na esquerda depois da abertura */}
       <div
         id="app"
-        className="lt-painel relative z-20 flex flex-col bg-lime text-onlime lg:absolute lg:bottom-0 lg:left-0 lg:top-[var(--hdr)] lg:w-[40vw]"
+        className="lt-painel absolute left-0 top-[var(--hdr)] z-20 flex h-[calc(100svh-var(--hdr))] w-[var(--painel)] flex-col bg-lime text-onlime lg:bottom-0 lg:h-auto"
       >
         {/* no computador o celular fica preso na tela enquanto a pessoa rola até o título */}
-        <div className="flex flex-col lg:sticky lg:top-[var(--hdr)] lg:h-[calc(100svh-var(--hdr))]">
-          <div className="flex h-12 flex-none items-center justify-between border-b border-onlime px-5">
-            <span className="text-body font-semibold">O app do aluno</span>
-            <span className="font-mono text-meta">Toque para testar</span>
+        <div className="flex h-full flex-col lg:sticky lg:top-[var(--hdr)] lg:h-[calc(100svh-var(--hdr))]">
+          <div className="flex h-10 flex-none items-center justify-between border-b border-onlime px-3 md:h-12 md:px-5">
+            <span className="text-meta font-semibold md:text-body">O app do aluno</span>
+            <span className="hidden font-mono text-meta sm:inline">Toque para testar</span>
           </div>
-          <div className="flex flex-1 items-center justify-center px-5 py-10 lg:py-6">
-            <AppDemo />
+          <div className="min-h-0 flex-1 px-2 py-3 md:px-5 lg:py-6">
+            <Encaixe>
+              <AppDemo />
+            </Encaixe>
           </div>
         </div>
       </div>

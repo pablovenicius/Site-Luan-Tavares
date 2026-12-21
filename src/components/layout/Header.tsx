@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { whatsappLinks } from "@/lib/whatsapp";
-import { IconInstagram } from "@/components/icons";
+import { IconInstagram, IconWhatsApp } from "@/components/icons";
+import { LinkWa } from "@/components/ui/LinkWa";
 import { Icon } from "@/components/icon-app";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { cn } from "@/lib/cn";
@@ -54,20 +55,21 @@ export function Header() {
 
   return (
     <>
-      {/* bloco preto da logo: na abertura é o quadrado do centro */}
-      <a href="#topo" aria-label={`${siteConfig.brand}, início`} className="lt-logo block overflow-hidden bg-carbon">
+      {/* bloco branco da logo: na abertura é o quadrado do centro, sobre o vídeo */}
+      <a href="#topo" aria-label={`${siteConfig.brand}, início`} className="lt-logo block overflow-hidden border-b border-r border-fg/10 bg-ink">
         <Image
-          src={siteConfig.logo}
+          src="/images/logo-luan-tavares-claro-1000.webp"
+          unoptimized
           alt={siteConfig.brand}
-          width={4311}
-          height={2187}
+          width={1000}
+          height={507}
           sizes="(min-width: 768px) 440px, 76vw"
           priority
           className="lt-logo-img"
         />
         <span
           aria-hidden="true"
-          className="lt-logo-rodape absolute inset-x-[8%] bottom-[7%] flex items-end justify-between gap-4 text-[#F4F6F7]"
+          className="lt-logo-rodape absolute inset-x-[8%] bottom-[7%] flex items-end justify-between gap-4 text-fg"
         >
           <span className="whitespace-nowrap font-mono text-[10px] leading-snug sm:text-meta">
             Personal trainer
@@ -87,18 +89,18 @@ export function Header() {
           aria-expanded={open}
           aria-controls="menu-capitulos"
           onClick={() => setOpen(true)}
-          className="lt-barra group flex flex-1 items-center justify-end gap-2 bg-lime px-4 text-body font-semibold text-onlime transition-colors hover:bg-lime-soft md:px-5 lg:w-[calc(40vw-var(--logo-w))] lg:flex-none"
+          className="lt-barra group flex flex-1 items-center justify-end gap-2 bg-lime px-3 sm:px-4 text-body font-semibold text-onlime transition-colors hover:bg-lime-soft md:px-5 w-[calc(var(--painel)-var(--logo-w))] flex-none"
         >
           Menu
-          <Icon name="plus" className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" strokeWidth={2} />
+          <Icon name="plus" className="hidden h-4 w-4 sm:block transition-transform duration-300 group-hover:rotate-90" strokeWidth={2} />
         </button>
 
         <nav
           aria-label="Navegação principal"
-          className="lt-barra-fade hidden flex-1 items-center justify-end gap-7 px-5 md:flex"
+          className="lt-barra-fade flex flex-1 items-center justify-end gap-2 px-3 md:gap-7 md:px-5"
         >
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-body font-medium text-fg transition-colors hover:text-lime-ink">
+            <a key={l.href} href={l.href} className="hidden text-body font-medium text-fg transition-colors hover:text-lime-ink md:inline">
               {l.label}
             </a>
           ))}
@@ -111,7 +113,15 @@ export function Header() {
           >
             <IconInstagram className="h-[18px] w-[18px]" />
           </a>
-          <WhatsAppButton href={whatsappLinks.geral} section="header" size="md" className="!min-h-10 px-5">
+          <LinkWa
+            href={whatsappLinks.geral}
+            section="header"
+            aria-label="Chamar no WhatsApp"
+            className="grid h-10 w-10 place-items-center rounded-full bg-lime text-onlime md:hidden"
+          >
+            <IconWhatsApp className="h-[18px] w-[18px]" />
+          </LinkWa>
+          <WhatsAppButton href={whatsappLinks.geral} section="header" size="md" className="!hidden !min-h-10 px-5 md:!inline-flex">
             Chamar no WhatsApp
           </WhatsAppButton>
         </nav>

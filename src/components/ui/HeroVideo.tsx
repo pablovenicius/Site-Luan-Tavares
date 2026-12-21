@@ -25,8 +25,8 @@ export function HeroVideo() {
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const conexao = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (reduzir || conexao?.saveData) return;
-    // o vídeo deitado só no tablet (faixa larga); no celular e no computador (metade da direita, alta) vai o vídeo em pé
-    setModo(window.matchMedia("(min-width: 768px) and (max-width: 1023px)").matches ? "desktop" : "mobile");
+    // computador: vídeo deitado; celular e tablet (faixa estreita e alta): vídeo em pé
+    setModo(window.matchMedia("(min-width: 1024px)").matches ? "desktop" : "mobile");
   }, []);
 
   useEffect(() => {
@@ -46,11 +46,9 @@ export function HeroVideo() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-carbon">
-      {/* computador: fundo escurecido com a própria cena, para o vídeo em pé aparecer inteiro no centro, sem cortes */}
-      <div className="absolute inset-0 hidden scale-110 bg-[url('/videos/hero-mobile.jpg')] bg-cover bg-center blur-2xl brightness-[.45] lg:block" />
       {/* Imagem de capa (também é o que aparece sem vídeo) */}
-      <div className="absolute inset-0 bg-[url('/videos/hero-mobile.jpg')] bg-cover bg-center bg-no-repeat md:hidden lg:block lg:bg-contain" />
-      <div className="absolute inset-0 hidden bg-[url('/videos/hero-desktop.jpg')] bg-cover bg-center md:block lg:hidden" />
+      <div className="absolute inset-0 bg-[url('/videos/hero-mobile.jpg')] bg-cover bg-center lg:hidden" />
+      <div className="absolute inset-0 hidden bg-[url('/videos/hero-desktop.jpg')] bg-cover bg-center lg:block" />
 
       {modo && (
         <video
@@ -65,7 +63,7 @@ export function HeroVideo() {
           tabIndex={-1}
           onPlaying={() => setRodando(true)}
           onError={() => setRodando(false)}
-          className={`absolute inset-0 h-full w-full object-cover lg:object-contain transition-opacity duration-1000 ${
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
             rodando ? "opacity-100" : "opacity-0"
           }`}
         />

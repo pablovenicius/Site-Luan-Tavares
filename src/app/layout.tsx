@@ -67,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{
             __html:
-              "try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('lt-abertura')&&!location.hash){d.setAttribute('data-intro','');d.classList.add('intro-run');d.style.overflow='hidden';var f=function(){if(window.__ltFim)return;window.__ltFim=1;d.removeAttribute('data-intro');setTimeout(function(){d.classList.remove('intro-run');d.style.overflow='';try{sessionStorage.setItem('lt-abertura','1')}catch(e){}dispatchEvent(new Event('lt-abertura-fim'))},2300)};setTimeout(f,1500);['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,f,{once:true,passive:true})})}}catch(e){}",
+              "try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){d.setAttribute('data-intro','');d.classList.add('intro-run');d.style.overflow='hidden';var f=function(){if(window.__ltFim)return;window.__ltFim=1;d.removeAttribute('data-intro');setTimeout(function(){d.classList.remove('intro-run');d.style.overflow='';try{sessionStorage.setItem('lt-abertura','1')}catch(e){}dispatchEvent(new Event('lt-abertura-fim'))},2300)};setTimeout(f,1500);['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,f,{once:true,passive:true})})}}catch(e){}",
           }}
         />
         <script
