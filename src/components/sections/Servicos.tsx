@@ -1,86 +1,69 @@
+import Image from "next/image";
 import { whatsappLinks } from "@/lib/whatsapp";
-import { Icon } from "@/components/icon-app";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { Selo } from "@/components/ui/base";
-import { cn } from "@/lib/cn";
+import { Capitulo } from "@/components/ui/Capitulo";
 
-const servicos = [
-  {
-    titulo: "Consultoria online",
-    subtitulo: "De qualquer cidade, com o treino no meu aplicativo.",
-    itens: ["Treino sob medida no app", "Vídeo de cada exercício", "Chat comigo e check-in semanal", "Academia, casa ou viagem"],
-    cta: "Quero a consultoria online",
-    href: whatsappLinks.online,
-    section: "servico-online",
-    destaque: true,
-  },
-  {
-    titulo: "Personal presencial",
-    subtitulo: "Sessões individuais em Aracaju, comigo do seu lado.",
-    itens: ["Treino individual", "Correção da execução na hora", "Ajustes conforme a sua evolução"],
-    cta: "Quero treinar presencial",
-    href: whatsappLinks.presencial,
-    section: "servico-presencial",
-    destaque: false,
-  },
-];
-
+/** Os dois serviços como capítulos em faixa cheia: online (foco principal, lima) e presencial (preto). */
 export function Servicos() {
   return (
-    <section id="servicos" className="mx-auto max-w-[1240px] px-5 py-16 md:py-24">
-      <Reveal className="mb-10 max-w-[640px] md:mb-12">
-        <SectionLabel>Serviços</SectionLabel>
-        <h2 className="font-display text-h3 font-medium text-fg md:text-h2">
-          Duas formas de <span className="text-lime">treinar comigo.</span>
-        </h2>
-        <p className="mt-5 text-lead text-fg-muted">
-          A consultoria online funciona de qualquer cidade, pelo aplicativo. Em Aracaju, também atendo presencial. Os
-          valores eu passo na conversa pelo WhatsApp.
-        </p>
-      </Reveal>
-
-      <div className="grid gap-4 md:gap-6 lg:grid-cols-[1.2fr_1fr]">
-        {servicos.map((s, i) => (
-          <Reveal key={s.titulo} delay={i * 70} className="h-full">
-            <article
-              className={cn(
-                "flex h-full flex-col rounded-block border p-6 transition-colors duration-300 sm:p-8",
-                s.destaque ? "border-lime/40 bg-ink-card" : "border-white/[.09] bg-ink-alt hover:border-lime/40",
-              )}
-            >
-              {s.destaque && (
-                <div className="mb-4">
-                  <Selo>Foco principal</Selo>
-                </div>
-              )}
-              <h3 className="font-display text-h3 font-medium text-fg">{s.titulo}</h3>
-              <p className="mt-2 text-body text-fg-subtle">{s.subtitulo}</p>
-
-              <ul className="mb-8 mt-6 grid gap-3">
-                {s.itens.map((item) => (
-                  <li key={item} className="flex gap-3 text-body text-fg-muted">
-                    <Icon name="check" className="mt-1 h-4 w-4 flex-none text-lime" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <WhatsAppButton
-                href={s.href}
-                section={s.section}
-                variant={s.destaque ? "solid" : "outline"}
-                icon={s.destaque}
-                arrow
-                className="mt-auto w-full"
-              >
-                {s.cta}
-              </WhatsAppButton>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-    </section>
+    <div id="servicos">
+      <Capitulo
+        id="online"
+        n="01"
+        nome="Online"
+        cor="lima"
+        titulo="Treino no app, de qualquer cidade."
+        texto={
+          <p>
+            Você recebe o treino no meu aplicativo, com vídeo de cada exercício. Marca as séries e a carga, faz o check-in
+            da semana e fala comigo pelo chat. Eu vejo o que você registra e ajusto o treino quando precisa. Os valores eu
+            passo na conversa pelo WhatsApp.
+          </p>
+        }
+        rotuloLista="Na consultoria você tem"
+        lista={[
+          "Treino sob medida no app",
+          "Vídeo de cada exercício",
+          "Registro de séries e carga",
+          "Check-in semanal e chat comigo",
+          "Academia, casa ou viagem",
+        ]}
+        cta={{ label: "Quero a consultoria online", href: whatsappLinks.online, section: "servico-online" }}
+        midia={
+          <video
+            src="/videos/app-videos/luan-extensora.mp4"
+            poster="/videos/app-videos/luan-extensora.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-label="Luan na cadeira extensora: o mesmo vídeo que o aluno vê no app"
+            className="aspect-square w-full object-cover"
+          />
+        }
+      />
+      <Capitulo
+        id="presencial"
+        n="02"
+        nome="Presencial"
+        cor="carbono"
+        titulo="Sessões individuais em Aracaju, comigo do seu lado."
+        texto={<p>Treino individual com a execução corrigida na hora e ajustes conforme a sua evolução.</p>}
+        rotuloLista="No presencial você tem"
+        lista={["Treino individual", "Correção da execução na hora", "Ajustes conforme a sua evolução"]}
+        cta={{ label: "Quero treinar presencial", href: whatsappLinks.presencial, section: "servico-presencial" }}
+        midia={
+          <div className="relative aspect-[3/4]">
+            <Image
+              src="/images/galeria/luan-aluna-cadeira.jpg"
+              alt="Luan orientando uma aluna na cadeira flexora"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        }
+      />
+    </div>
   );
 }

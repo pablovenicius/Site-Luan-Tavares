@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#0E1013" };
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const structuredData = getStructuredData();
@@ -59,8 +59,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
   return (
-    <html lang="pt-BR" className={`${display.variable} ${jakarta.variable} ${mono.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${display.variable} ${jakarta.variable} ${mono.variable}`}>
       <head>
+        {/* Abertura (logo no centro que vai para o canto): só na primeira visita da sessão, sem "reduzir movimento"
+            e sem link direto para uma seção. Roda antes da pintura para não piscar e termina sozinha, sem esperar o React carregar. */}
+        <script
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){d.setAttribute('data-intro','a');d.classList.add('intro-run');d.style.overflow='hidden';var T=[],fim=function(){if(window.__ltFim)return;window.__ltFim=1;T.forEach(clearTimeout);d.removeAttribute('data-intro');setTimeout(function(){d.classList.remove('intro-run');d.style.overflow='';try{sessionStorage.setItem('lt-abertura','1')}catch(e){}dispatchEvent(new Event('lt-abertura-fim'))},2300)};T.push(setTimeout(function(){d.setAttribute('data-intro','b')},60));T.push(setTimeout(function(){d.setAttribute('data-intro','c')},1500));T.push(setTimeout(fim,2300));['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,fim,{once:true,passive:true})})}}catch(e){}",
+          }}
+        />
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger

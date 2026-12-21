@@ -30,7 +30,7 @@ function Seal({ size = 36 }: { size?: number }) {
 }
 
 const ICON_BTN =
-  "grid h-10 w-10 place-items-center rounded-full border border-white/[.12] bg-ink-card text-fg/70 transition-colors duration-200 hover:border-[#4565FF]/50 hover:text-[#4565FF] focus-visible:border-[#4565FF]";
+  "grid h-10 w-10 place-items-center rounded-full border border-fg/[.12] bg-ink text-fg/70 transition-colors duration-200 hover:border-[#4565FF]/50 hover:text-[#4565FF] focus-visible:border-[#4565FF]";
 
 export function DevCredit({ projeto = "o site do Luan Tavares", className = "" }: { projeto?: string; className?: string }) {
   const msg = `${DEV.whatsappUrl}?text=${encodeURIComponent(`Olá, Pablo! Vi ${projeto} e gostaria de conversar sobre um projeto.`)}`;
@@ -49,7 +49,7 @@ export function DevCredit({ projeto = "o site do Luan Tavares", className = "" }
           <span className="block truncate text-[14px] font-semibold text-fg transition-colors group-hover:text-[#4565FF]">{DEV.name}</span>
         </span>
       </a>
-      <span aria-hidden="true" className="h-8 w-px bg-white/[.12]" />
+      <span aria-hidden="true" className="h-8 w-px bg-fg/[.12]" />
       <div className="flex flex-none items-center gap-2">
         <a href={msg} target="_blank" rel="noopener noreferrer" className={ICON_BTN} aria-label={`WhatsApp de ${DEV.name}, ${DEV.whatsapp}`}>
           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d={WA} fill="currentColor" /></svg>

@@ -25,7 +25,8 @@ export function HeroVideo() {
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const conexao = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (reduzir || conexao?.saveData) return;
-    setModo(window.matchMedia("(min-width: 768px)").matches ? "desktop" : "mobile");
+    // computador: vídeo deitado; celular e tablet (faixa estreita e alta): vídeo em pé
+    setModo(window.matchMedia("(min-width: 1024px)").matches ? "desktop" : "mobile");
   }, []);
 
   useEffect(() => {
@@ -44,10 +45,10 @@ export function HeroVideo() {
   }, [modo]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 overflow-hidden bg-ink">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-carbon">
       {/* Imagem de capa (também é o que aparece sem vídeo) */}
-      <div className="absolute inset-0 bg-[url('/videos/hero-mobile.jpg')] bg-cover bg-center md:hidden" />
-      <div className="absolute inset-0 hidden bg-[url('/videos/hero-desktop.jpg')] bg-cover bg-center md:block" />
+      <div className="absolute inset-0 bg-[url('/videos/hero-mobile.jpg')] bg-cover bg-center lg:hidden" />
+      <div className="absolute inset-0 hidden bg-[url('/videos/hero-desktop.jpg')] bg-cover bg-center lg:block" />
 
       {modo && (
         <video
