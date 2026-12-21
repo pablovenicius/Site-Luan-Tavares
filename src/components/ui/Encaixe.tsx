@@ -9,7 +9,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 export function Encaixe({ children }: { children: ReactNode }) {
   const fora = useRef<HTMLDivElement>(null);
   const dentro = useRef<HTMLDivElement>(null);
-  const [m, setM] = useState({ s: 1 });
+  const [m, setM] = useState({ s: 1, medido: false });
 
   useEffect(() => {
     const a = fora.current;
@@ -20,7 +20,7 @@ export function Encaixe({ children }: { children: ReactNode }) {
       const h = b.offsetHeight;
       if (!w || !h) return;
       const s = Math.min(1, a.clientWidth / w, a.clientHeight / h);
-      setM({ s });
+      setM({ s, medido: true });
     };
     medir();
     const ro = new ResizeObserver(medir);
@@ -33,7 +33,7 @@ export function Encaixe({ children }: { children: ReactNode }) {
     <div ref={fora} className="relative h-full w-full overflow-hidden">
       <div
         ref={dentro}
-        style={{ transform: `translate(-50%, -50%) scale(${m.s})` }}
+        style={{ transform: `translate(-50%, -50%) scale(${m.medido ? m.s : "var(--app-s, 1)"})` }}
         className="absolute left-1/2 top-1/2 w-[264px]"
       >
         {children}
