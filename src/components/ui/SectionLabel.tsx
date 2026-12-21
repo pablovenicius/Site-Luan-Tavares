@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
 
-/** Rótulo de seção igual ao do app: traço lima de 1px (32px) + texto lima 14px, caixa de frase. */
-export function SectionLabel({ children }: { index?: string; children: ReactNode }) {
+/** Rótulo de seção no estilo da referência: fio de 1px por cima, texto mono pequeno. */
+export function SectionLabel({ children, className }: { index?: string; children: ReactNode; className?: string }) {
   return (
-    <p className="mb-4 flex items-center gap-3 text-small font-medium text-lime">
-      <span className="h-px w-8 bg-lime" />
-      {children}
-    </p>
+    <p className={cn("mb-8 border-t border-current pt-3 font-mono text-meta uppercase md:mb-12", className)}>{children}</p>
   );
 }

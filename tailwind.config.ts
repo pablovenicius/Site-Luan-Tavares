@@ -7,14 +7,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: { DEFAULT: "#0E1013", alt: "#13161A", card: "#171A1F", deep: "#0A0B0D" },
-        lime: { DEFAULT: "#A8FF1F", dark: "#5FE31B", soft: "#C8FF6B" },
+        // Paleta clara do app (luan-app/clients/luan/brand.json): papel branco, tinta grafite, lima de marca-texto.
+        ink: { DEFAULT: "#FFFFFF", alt: "#F3F4F0", card: "#FAFAF8", deep: "#FFFFFF" },
+        // bloco preto (logo, faixa escura, tela de treino em vídeo)
+        carbon: { DEFAULT: "#0E1013", alt: "#171A1F" },
+        lime: { DEFAULT: "#A8FF1F", dark: "#5FE31B", soft: "#9BF00F", ink: "#3B7A00" },
         onlime: "#0E1209",
-        fg: { DEFAULT: "#F4F6F7", body: "#B9BEC4", muted: "#B9BEC4", subtle: "#8B9199", faint: "#8A9099" },
-        muted: "#B9BEC4",
-        subtle: "#8B9199",
+        fg: { DEFAULT: "#0E1013", body: "#474D55", muted: "#474D55", subtle: "#5F6670", faint: "#8A9099" },
+        muted: "#474D55",
+        subtle: "#5F6670",
         faint: "#8A9099",
-        danger: "#FF6B6B",
+        danger: "#C53030",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
@@ -31,6 +34,8 @@ const config: Config = {
         h3: ["28px", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
         h2: ["40px", { lineHeight: "1.06", letterSpacing: "-0.02em" }],
         h1: ["56px", { lineHeight: "1.02", letterSpacing: "-0.02em" }],
+        // título-cartaz da primeira tela (pedido do cliente: referência editorial com título gigante)
+        mega: ["clamp(44px, 6.4vw, 104px)", { lineHeight: "0.98", letterSpacing: "-0.035em" }],
       },
       borderRadius: {
         // cartão do app: rounded-2xl (16px); bloco grande do site: 24px

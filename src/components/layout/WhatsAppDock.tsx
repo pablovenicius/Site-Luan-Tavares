@@ -4,10 +4,9 @@ import { useEffect, useState } from "react";
 import { whatsappLinks } from "@/lib/whatsapp";
 import { trackWhatsAppClick } from "@/lib/analytics";
 import { IconWhatsApp } from "@/components/icons";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { cn } from "@/lib/cn";
 
-/** Botão flutuante (desktop) e barra fixa (mobile) — só aparecem depois da primeira tela. */
+/** Botão redondo flutuante (só no computador), depois da primeira tela. No celular não há barra fixa (pedido do cliente). */
 export function WhatsAppDock() {
   const [show, setShow] = useState(false);
   const [noContato, setNoContato] = useState(false);
@@ -45,17 +44,6 @@ export function WhatsAppDock() {
         <IconWhatsApp className="h-7 w-7" />
       </a>
 
-      <div
-        className={cn(
-          "fixed inset-x-0 bottom-0 z-[90] border-t border-white/10 bg-ink-deep px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 transition-transform duration-500 md:hidden",
-          show && !noContato ? "translate-y-0" : "translate-y-full"
-        )}
-        aria-hidden={!(show && !noContato)}
-      >
-        <WhatsAppButton href={whatsappLinks.geral} section="barra-mobile" size="lg" className="w-full">
-          Chamar no WhatsApp
-        </WhatsAppButton>
-      </div>
     </>
   );
 }

@@ -7,11 +7,12 @@ import { trackLead, trackWhatsAppClick } from "@/lib/analytics";
 import { IconInstagram, IconWhatsApp } from "@/components/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 const modalidades = ["Consultoria online", "Personal presencial (Aracaju)", "Ainda não sei"];
 
 const campo =
-  "min-h-[52px] w-full rounded-xl border border-white/[.14] bg-ink px-4 text-base text-fg outline-none transition-colors placeholder:text-fg-faint focus:border-lime";
+  "min-h-[52px] w-full border border-fg/20 bg-ink px-4 text-base text-fg outline-none transition-colors placeholder:text-fg-faint focus:border-fg";
 
 type Estado = "livre" | "enviando" | "salvo" | "falhou";
 
@@ -56,11 +57,13 @@ export function Contato() {
   }
 
   return (
-    <section id="contato">
-      <div className="mx-auto grid max-w-[1240px] items-start gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1fr_1fr] lg:gap-24">
+    <section id="contato" className="scroll-mt-[var(--hdr)] px-5 py-16 md:px-8 md:py-24">
+      <div className="mx-auto max-w-[1400px] text-fg">
+      <SectionLabel>05 · Contato</SectionLabel>
+      <div className="grid items-start gap-12 lg:grid-cols-[1fr_1fr] lg:gap-24">
         <Reveal>
-          <h2 className="mb-5 font-display text-h3 font-medium text-fg md:text-h2">
-            Me conta o seu <span className="text-lime">objetivo.</span>
+          <h2 className="mb-5 font-display text-h3 font-medium text-fg md:text-h2 lg:text-h1">
+            Me conta o seu <span className="bg-lime box-decoration-clone px-1.5 text-onlime">objetivo.</span>
           </h2>
           <p className="mb-8 max-w-[46ch] text-lead text-fg-muted">
             Deixe seu nome e WhatsApp e eu chamo você para conversar sobre o objetivo, a rotina e os planos. Se
@@ -85,9 +88,9 @@ export function Contato() {
                 target="_blank"
                 rel="noopener"
                 onClick={() => trackWhatsAppClick("contato-numero")}
-                className="flex min-h-[44px] items-center gap-3 text-fg-muted transition-colors hover:text-lime"
+                className="flex min-h-[44px] items-center gap-3 text-fg-muted transition-colors hover:text-lime-ink"
               >
-                <IconWhatsApp className="h-5 w-5 text-lime" />
+                <IconWhatsApp className="h-5 w-5 text-lime-ink" />
                 {siteConfig.whatsappDisplay}
               </a>
             </li>
@@ -97,9 +100,9 @@ export function Contato() {
                 target="_blank"
                 rel="noopener"
                 aria-label={`Instagram @${siteConfig.instagram}`}
-                className="flex min-h-[44px] items-center gap-3 text-fg-muted transition-colors hover:text-lime"
+                className="flex min-h-[44px] items-center gap-3 text-fg-muted transition-colors hover:text-lime-ink"
               >
-                <IconInstagram className="h-5 w-5 text-lime" />
+                <IconInstagram className="h-5 w-5 text-lime-ink" />
                 @{siteConfig.instagram}
               </a>
             </li>
@@ -108,7 +111,7 @@ export function Contato() {
 
         <Reveal delay={150}>
           {estado === "salvo" ? (
-            <div role="status" className="grid gap-4 rounded-block border border-lime/40 bg-ink-card p-6 sm:p-8">
+            <div role="status" className="grid gap-4 border border-fg bg-ink-alt p-6 sm:p-8">
               <p className="font-display text-title font-medium text-fg">Recebi o seu contato.</p>
               <p className="text-body text-fg-muted">
                 Vou chamar você no WhatsApp {whats.trim() && <span className="font-mono text-fg">{whats.trim()}</span>}{" "}
@@ -122,7 +125,7 @@ export function Contato() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="grid gap-5 rounded-block border border-white/10 bg-ink-card p-6 sm:p-8"
+              className="grid gap-5 border border-fg bg-ink-alt p-6 sm:p-8"
             >
               <p className="font-display text-title font-medium text-fg">Quero que o Luan me chame</p>
 
@@ -214,6 +217,7 @@ export function Contato() {
             </form>
           )}
         </Reveal>
+      </div>
       </div>
     </section>
   );

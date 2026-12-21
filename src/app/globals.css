@@ -2,18 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+/* Medidas do topo: o bloco preto da logo e a barra têm a mesma altura. */
+:root {
+  --hdr: 56px;
+  --logo-w: 112px;
+  /* altura do vídeo depois da abertura: no celular, o vídeo vertical inteiro (9:16), sem cortar rosto */
+  --faixa: min(calc(100vw * 16 / 9), calc(100svh - var(--hdr)));
+  --ease-abertura: cubic-bezier(0.76, 0, 0.24, 1);
+}
+@media (min-width: 768px) {
+  :root {
+    --hdr: 64px;
+    --logo-w: 148px;
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --faixa: calc(100vw * 9 / 16); /* tablet: vídeo deitado inteiro */
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    /* computador: o vídeo ocupa a altura toda da tela na metade da direita; o painel do app não muda */
+    --faixa: calc(100svh - var(--hdr));
+  }
 }
 
 html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--hdr) + 16px);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: #0e1013;
+  background: #ffffff;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -27,7 +50,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid #a8ff1f;
+  outline: 2px solid #3b7a00;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -39,45 +62,168 @@ button {
   font-family: inherit;
 }
 
+h1.font-display,
+h2.font-display {
+  letter-spacing: -0.02em;
+}
+
 /* ---------- Revelação ao rolar (aplicada via <Reveal>) ---------- */
 .rv {
   opacity: 0;
-  /* mesmo ritmo do app: .5s e deslocamento curto */
-  transition: opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: opacity, transform;
 }
 .rv-up {
-  transform: translateY(12px);
+  transform: translateY(16px);
 }
 .rv-left {
-  transform: translateX(-12px);
+  transform: translateX(-16px);
 }
 .rv-right {
-  transform: translateX(12px);
+  transform: translateX(16px);
 }
 .rv-scale {
-  transform: scale(0.94);
+  transform: scale(0.96);
 }
 .rv.rv-in {
   opacity: 1;
   transform: none;
 }
 
+/* Faixa colorida que entra de baixo para cima (capítulos), como a referência */
+.rv-wipe {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.9s var(--ease-abertura);
+}
+.rv-wipe.rv-in {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- Abertura ----------
+ * html[data-intro]: estado inicial (vídeo em tela cheia e o quadrado preto da logo no centro).
+ * Ao tirar o atributo, tudo vai para o lugar final com transição; html.intro-run liga os atrasos.
+ * Sem JavaScript ou com "reduzir movimento", o atributo nunca é posto e a página abre pronta.
+ */
+.lt-logo {
+  position: fixed;
+  z-index: 120;
+  top: 0;
+  left: 0;
+  width: var(--logo-w);
+  height: var(--hdr);
+  transform: none;
+  transition: top 1s var(--ease-abertura), left 1s var(--ease-abertura), width 1s var(--ease-abertura),
+    height 1s var(--ease-abertura), transform 1s var(--ease-abertura);
+}
+.lt-logo-img {
+  position: absolute;
+  left: 10%;
+  top: 14%;
+  width: 80%;
+  height: 72%;
+  object-fit: contain;
+  object-position: left center;
+  transition: top 1s var(--ease-abertura), height 1s var(--ease-abertura);
+}
+.lt-logo-rodape {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+html[data-intro] .lt-logo {
+  top: 50%;
+  left: 50%;
+  width: min(76vw, 440px);
+  height: min(76vw, 440px);
+  transform: translate(-50%, -50%);
+}
+html[data-intro] .lt-logo-img {
+  top: 8%;
+  height: 30%;
+}
+html[data-intro] header {
+  background: transparent;
+  border-color: transparent;
+}
+html[data-intro] .lt-logo-rodape {
+  opacity: 1;
+}
+
+.lt-faixa {
+  position: absolute;
+  top: var(--hdr);
+  left: 0;
+  width: 100%;
+  height: var(--faixa);
+  transition: top 1s var(--ease-abertura), left 1s var(--ease-abertura), width 1s var(--ease-abertura),
+    height 1s var(--ease-abertura);
+}
+@media (min-width: 1024px) {
+  .lt-faixa {
+    left: 40vw;
+    width: 60vw;
+  }
+}
+html[data-intro] .lt-faixa {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+}
+
+.lt-barra {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.7s var(--ease-abertura);
+}
+.lt-barra-fade {
+  transition: opacity 0.5s ease;
+}
+html[data-intro] .lt-barra {
+  clip-path: inset(0 100% 0 0);
+}
+html[data-intro] .lt-barra-fade,
+html[data-intro] .lt-entra {
+  opacity: 0;
+}
+
+/* painel lima do app: desce de cima, como o painel laranja da referência */
+.lt-painel {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1s var(--ease-abertura);
+}
+html[data-intro] .lt-painel {
+  clip-path: inset(0 0 100% 0);
+}
+
+.lt-entra {
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html[data-intro] .lt-entra {
+  transform: translateY(18px);
+}
+
+html.intro-run .lt-barra {
+  transition-delay: 0.85s;
+}
+html.intro-run .lt-barra-fade {
+  transition-delay: 1.05s;
+}
+html.intro-run .lt-painel {
+  transition-delay: 0.95s;
+}
+html.intro-run .lt-entra {
+  transition-delay: 1.25s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .rv {
+  .rv,
+  .rv-wipe {
     transition: none !important;
+    clip-path: none !important;
   }
   .animate-fade-up {
     animation: none !important;
   }
-}
-
-/* Títulos grandes: tracking fechado só em display */
-h1.font-display,
-h2.font-display {
-  letter-spacing: -0.02em;
 }

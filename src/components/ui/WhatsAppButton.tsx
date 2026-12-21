@@ -25,7 +25,7 @@ const base =
 const variants = {
   solid:
     "bg-lime text-onlime hover:bg-lime-soft",
-  outline: "border border-white/20 text-fg hover:border-lime/70",
+  outline: "border border-fg/25 text-fg hover:border-fg",
 };
 const sizes = { md: "min-h-12 px-6 text-body", lg: "min-h-14 px-8 text-base" };
 
