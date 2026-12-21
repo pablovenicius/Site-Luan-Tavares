@@ -28,7 +28,7 @@ if (isMobile) await send('Emulation.setTouchEmulationEnabled', { enabled: true, 
 await send('Page.enable');
 await send('Page.navigate', { url });
 const t0 = Date.now();
-for (const ms of [900, 1900, 2400, 3300, 5000, 9000]) { await sleep(Math.max(0, ms - (Date.now() - t0))); await tela(`a${String(ms).padStart(4, '0')}`); }
+for (const ms of (process.env.TEMPOS || "900,1900,2400,3300,5000,9000").split(",").map(Number)) { await sleep(Math.max(0, ms - (Date.now() - t0))); await tela(`a${String(ms).padStart(4, '0')}`); }
 if (process.env.MENU) { await evalJs(`document.querySelector('[aria-controls=menu-capitulos]').click(); new Promise(r => setTimeout(r, 1500))`); await tela('menu'); await evalJs(`document.querySelector('[aria-label="Fechar menu"]').click(); new Promise(r => setTimeout(r, 1200))`); }
 // página inteira, uma tela por vez
 const total = await evalJs('document.documentElement.scrollHeight');

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/ui/Reveal";
+import { Palavras } from "@/components/ui/Palavras";
 import { Icon } from "@/components/icon-app";
 import { LinkWa } from "@/components/ui/LinkWa";
 import { cn } from "@/lib/cn";
@@ -48,16 +49,20 @@ export function Capitulo({
       <Reveal variant="wipe" className={cn(t.fundo)}>
         <div className="mx-auto grid max-w-[1400px] gap-10 px-5 pb-16 pt-5 md:px-8 md:pb-24 lg:grid-cols-2 lg:gap-16">
           <div className={cn("border-t border-current pt-4")}>
-            <p className="font-display text-[56px] font-medium leading-[.92] tracking-[-0.04em] md:text-[88px]">
-              {n}
-              <br />
-              {nome}
-            </p>
+            <Palavras
+              as="p"
+              partes={[{ texto: n }, { texto: nome }]}
+              className="font-display text-[56px] font-medium leading-[.92] tracking-[-0.04em] md:text-[88px] [&>.lt-pal]:flex [&>.lt-pal]:w-max"
+            />
             {midia && <div className="mt-10 hidden overflow-hidden lg:block">{midia}</div>}
           </div>
 
           <div className="border-t border-current pt-4 lg:max-w-[600px]">
-            <h2 className="font-display text-h3 font-medium md:text-h2">{titulo}</h2>
+            {typeof titulo === "string" ? (
+              <Palavras partes={[{ texto: titulo }]} className="font-display text-h3 font-medium md:text-h2" />
+            ) : (
+              <h2 className="font-display text-h3 font-medium md:text-h2">{titulo}</h2>
+            )}
             {texto && <div className={cn("mt-5 max-w-[56ch] text-lead", t.corpo)}>{texto}</div>}
 
             {lista && (

@@ -109,8 +109,10 @@ h2.font-display {
   width: var(--logo-w);
   height: var(--hdr);
   transform: none;
+  clip-path: inset(0 0 0 0);
   transition: top 1s var(--ease-abertura), left 1s var(--ease-abertura), width 1s var(--ease-abertura),
-    height 1s var(--ease-abertura), transform 1s var(--ease-abertura);
+    height 0.8s var(--ease-abertura), transform 1s var(--ease-abertura), clip-path 0.7s var(--ease-abertura),
+    translate 0.4s var(--ease-abertura);
 }
 .lt-logo-img {
   position: absolute;
@@ -120,7 +122,8 @@ h2.font-display {
   height: 72%;
   object-fit: contain;
   object-position: left center;
-  transition: top 1s var(--ease-abertura), height 1s var(--ease-abertura);
+  transition: top 0.8s var(--ease-abertura), height 0.8s var(--ease-abertura), opacity 0.6s ease 0.25s,
+    transform 0.8s var(--ease-abertura) 0.2s;
 }
 .lt-logo-rodape {
   opacity: 0;
@@ -143,6 +146,71 @@ html[data-intro] header {
 }
 html[data-intro] .lt-logo-rodape {
   opacity: 1;
+  transform: none;
+}
+/* etapas da abertura (como na referência):
+   a) o quadrado surge crescendo do centro; b) logo e textos sobem dentro dele;
+   c) o quadrado se achata num retângulo só com a logo; depois voa para o canto */
+.lt-logo-rodape {
+  transition: opacity 0.4s ease, transform 0.8s var(--ease-abertura);
+}
+html[data-intro="a"] .lt-logo {
+  clip-path: inset(50% 50% 50% 50%);
+}
+html[data-intro="a"] .lt-logo-img {
+  opacity: 0;
+  transform: translateY(40%);
+}
+html[data-intro="a"] .lt-logo-rodape {
+  opacity: 0;
+  transform: translateY(60%);
+}
+html[data-intro="b"] .lt-logo-rodape {
+  transition-delay: 0.35s;
+}
+html[data-intro="c"] .lt-logo {
+  height: calc(min(76vw, 440px) * 0.42);
+}
+html[data-intro="c"] .lt-logo-img {
+  top: 14%;
+  height: 72%;
+  object-position: center;
+}
+html[data-intro="c"] .lt-logo-rodape {
+  opacity: 0;
+  transform: translateY(40%);
+}
+
+/* topo some ao rolar para baixo */
+header {
+  transition-property: background-color, border-color, translate;
+  transition-duration: 0.4s;
+}
+html.lt-oculta header,
+html.lt-oculta .lt-logo {
+  translate: 0 -100%;
+}
+
+/* título que sobe palavra por palavra, saindo de trás de uma máscara */
+.lt-pal {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.lt-pal > span {
+  display: inline-block;
+  transform: none;
+  transition: transform 0.9s var(--ease-abertura);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+html[data-intro] .lt-hero-pal .lt-pal > span,
+.lt-revela:not(.on) .lt-pal > span {
+  transform: translateY(110%);
+}
+html.intro-run .lt-hero-pal .lt-pal > span {
+  transition-delay: calc(1.05s + var(--i, 0) * 60ms);
 }
 
 .lt-faixa {
@@ -208,6 +276,10 @@ html.intro-run .lt-entra {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .lt-pal > span {
+    transform: none !important;
+    transition: none !important;
   }
   .rv,
   .rv-wipe {

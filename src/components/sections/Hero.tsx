@@ -4,6 +4,7 @@ import { HeroVideo } from "@/components/ui/HeroVideo";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { AppDemo } from "@/components/ui/AppDemo";
 import { Encaixe } from "@/components/ui/Encaixe";
+import { palavras } from "@/components/ui/palavras-partes";
 import { Icon } from "@/components/icon-app";
 
 /**
@@ -23,8 +24,8 @@ export function Hero() {
       {/* título: no celular fica na coluna da direita, embaixo do vídeo, fechando a primeira tela */}
       <div className="relative">
         <div className="ml-[var(--painel)] flex h-[100svh] flex-col px-4 pb-4 pt-[calc(var(--hdr)+var(--faixa)+16px)] md:px-6 lg:ml-[40vw] lg:h-auto lg:px-8 lg:pb-0 lg:pt-[calc(var(--hdr)+var(--faixa)+32px)]">
-          <h1 className="lt-entra font-display text-[clamp(28px,9vw,56px)] font-medium leading-[1.02] tracking-[-0.035em] text-fg lg:text-mega">
-            Treino montado por mim, <span className="bg-lime box-decoration-clone px-1 text-onlime">no seu celular.</span>
+          <h1 className="lt-hero-pal font-display text-[clamp(28px,9vw,56px)] font-medium leading-[1.02] tracking-[-0.035em] text-fg lg:text-mega">
+            {palavras([{ texto: "Treino montado por mim," }, { texto: "no seu celular.", destaque: true }])}
           </h1>
           <a
             href="#sobre"

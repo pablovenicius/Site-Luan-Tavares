@@ -29,6 +29,33 @@ export function Header() {
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
+  // o topo some ao rolar para baixo e volta ao rolar para cima (ou perto do início)
+  useEffect(() => {
+    let ultimo = window.scrollY;
+    let raf = 0;
+    const h = document.documentElement;
+    const ver = () => {
+      raf = 0;
+      const y = window.scrollY;
+      if (h.hasAttribute("data-intro") || y < 80 || y < ultimo - 4) h.classList.remove("lt-oculta");
+      else if (y > ultimo + 4) h.classList.add("lt-oculta");
+      ultimo = y;
+    };
+    const pede = () => {
+      if (!raf) raf = requestAnimationFrame(ver);
+    };
+    addEventListener("scroll", pede, { passive: true });
+    return () => {
+      removeEventListener("scroll", pede);
+      cancelAnimationFrame(raf);
+      h.classList.remove("lt-oculta");
+    };
+  }, []);
+
+  useEffect(() => {
+    if (open) document.documentElement.classList.remove("lt-oculta");
+  }, [open]);
+
   // fechado, o menu sai da ordem de Tab e dos leitores de tela
   useEffect(() => {
     if (menuRef.current) menuRef.current.inert = !open;
@@ -82,7 +109,7 @@ export function Header() {
         </span>
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-[100] flex h-[var(--hdr)] border-b border-fg/10 bg-ink pl-[var(--logo-w)] transition-[background-color,border-color] duration-500">
+      <header className="fixed inset-x-0 top-0 z-[100] flex h-[var(--hdr)] border-b border-fg/10 bg-ink pl-[var(--logo-w)] transition-[background-color,border-color,translate] duration-500">
         <button
           ref={toggleRef}
           type="button"
