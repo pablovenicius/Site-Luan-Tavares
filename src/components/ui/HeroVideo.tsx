@@ -46,10 +46,10 @@ export function HeroVideo() {
   }, [modo]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-carbon">
+    <div aria-hidden="true" className="lt-video pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden bg-carbon">
       {/* Imagem de capa (também é o que aparece sem vídeo) */}
-      <div className="absolute inset-0 bg-[url('/videos/abertura-celular.jpg')] bg-cover bg-center lg:hidden" />
-      <div className="absolute inset-0 hidden bg-[url('/videos/abertura-computador.jpg')] bg-cover bg-center lg:block" />
+      <div className="absolute inset-0 bg-[url('/videos/abertura-celular.jpg')] bg-cover bg-top lg:hidden" />
+      <div className="absolute inset-0 hidden bg-[url('/videos/abertura-computador.jpg')] bg-cover bg-top lg:block" />
 
       {modo && (
         <video
@@ -64,7 +64,7 @@ export function HeroVideo() {
           tabIndex={-1}
           onPlaying={() => setRodando(true)}
           onError={() => setRodando(false)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-1000 ${
             rodando ? "opacity-100" : "opacity-0"
           }`}
         />

@@ -253,6 +253,15 @@ html.lt-oculta header::after {
   opacity: 0;
 }
 
+/* o vídeo começa embaixo da barra, para ela não cobrir a cabeça de ninguém; na abertura ele ocupa a tela toda */
+.lt-video {
+  top: var(--hdr);
+  transition: top 0.8s var(--ease-abertura);
+}
+html[data-intro] .lt-video {
+  top: 0;
+}
+
 .lt-entra {
   transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
