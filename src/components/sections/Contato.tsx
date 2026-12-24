@@ -2,17 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 import { siteConfig } from "@/config/site";
-import { buildContactMessage, buildWhatsAppUrl, whatsappLinks } from "@/lib/whatsapp";
-import { trackLead, trackWhatsAppClick } from "@/lib/analytics";
-import { IconInstagram, IconWhatsApp } from "@/components/icons";
-import { Reveal } from "@/components/ui/Reveal";
+import { buildContactMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { trackLead } from "@/lib/analytics";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 
 const modalidades = ["Consultoria online", "Personal presencial (Aracaju)", "Ainda não sei"];
 
 const campo =
-  "min-h-[52px] w-full border border-fg/20 bg-ink px-4 text-base text-fg outline-none transition-colors placeholder:text-fg-faint focus:border-fg";
+  "min-h-[52px] w-full border border-fg/20 bg-ink-card px-4 text-base text-fg outline-none transition-colors placeholder:text-fg-faint focus:border-fg";
 
 type Estado = "livre" | "enviando" | "salvo" | "falhou";
 
@@ -32,7 +29,8 @@ async function salvarLead(nome: string, whatsapp: string, objetivo: string, moda
   }
 }
 
-export function Contato() {
+/** Formulário "me chama": grava o contato no funil do app. */
+export function FormContato() {
   const [nome, setNome] = useState("");
   const [whats, setWhats] = useState("");
   const [objetivo, setObjetivo] = useState("");
@@ -57,61 +55,9 @@ export function Contato() {
   }
 
   return (
-    <section id="contato" className="scroll-mt-[var(--hdr)] px-5 py-16 md:px-8 md:py-24">
-      <div className="mx-auto max-w-[1400px] text-fg">
-      <SectionLabel>05 · Contato</SectionLabel>
-      <div className="grid items-start gap-12 lg:grid-cols-[1fr_1fr] lg:gap-24">
-        <Reveal>
-          <h2 className="mb-5 font-display text-h3 font-medium text-fg md:text-h2 lg:text-h1">
-            Me conta o seu <span className="bg-lime box-decoration-clone px-1.5 text-onlime">objetivo.</span>
-          </h2>
-          <p className="mb-8 max-w-[46ch] text-lead text-fg-muted">
-            Deixe seu nome e WhatsApp e eu chamo você para conversar sobre o objetivo, a rotina e os planos. Se
-            preferir, chame direto.
-          </p>
-
-          <WhatsAppButton
-            href={whatsappLinks.online}
-            section="cta-final"
-            variant="outline"
-            size="lg"
-            arrow
-            className="w-full sm:w-auto"
-          >
-            Chamar no WhatsApp
-          </WhatsAppButton>
-
-          <ul className="mt-8 grid gap-1 text-body">
-            <li>
-              <a
-                href={whatsappLinks.geral}
-                target="_blank"
-                rel="noopener"
-                onClick={() => trackWhatsAppClick("contato-numero")}
-                className="flex min-h-[44px] items-center gap-3 text-fg-muted transition-colors hover:text-lime-ink"
-              >
-                <IconWhatsApp className="h-5 w-5 text-lime-ink" />
-                {siteConfig.whatsappDisplay}
-              </a>
-            </li>
-            <li>
-              <a
-                href={siteConfig.instagramUrl}
-                target="_blank"
-                rel="noopener"
-                aria-label={`Instagram @${siteConfig.instagram}`}
-                className="flex min-h-[44px] items-center gap-3 text-fg-muted transition-colors hover:text-lime-ink"
-              >
-                <IconInstagram className="h-5 w-5 text-lime-ink" />
-                @{siteConfig.instagram}
-              </a>
-            </li>
-          </ul>
-        </Reveal>
-
-        <Reveal delay={150}>
+    <>
           {estado === "salvo" ? (
-            <div role="status" className="grid gap-4 border border-fg bg-ink-alt p-6 sm:p-8">
+            <div role="status" className="grid gap-4 bg-ink-alt p-5 sm:p-8">
               <p className="font-display text-title font-medium text-fg">Recebi o seu contato.</p>
               <p className="text-body text-fg-muted">
                 Vou chamar você no WhatsApp {whats.trim() && <span className="font-mono text-fg">{whats.trim()}</span>}{" "}
@@ -125,10 +71,8 @@ export function Contato() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="grid gap-5 border border-fg bg-ink-alt p-6 sm:p-8"
+              className="grid gap-5 bg-ink-alt p-5 sm:p-8"
             >
-              <p className="font-display text-title font-medium text-fg">Quero que o Luan me chame</p>
-
               <label className="grid gap-2 text-small font-semibold text-fg">
                 Seu nome
                 <input
@@ -187,12 +131,12 @@ export function Contato() {
                 </label>
               </div>
 
-              <p role="status" aria-live="polite" className="min-h-[20px] text-small font-semibold text-danger">
+              <p role="status" aria-live="polite" className="text-small font-semibold text-danger empty:-mt-5">
                 {estado === "falhou" ? "" : erro}
               </p>
 
               {estado === "falhou" && (
-                <div role="alert" className="-mt-3 grid gap-3">
+                <div role="alert" className="grid gap-3">
                   <p className="text-small text-fg-muted">
                     Não consegui registrar agora. Mande pelo WhatsApp, a mensagem já vai pronta.
                   </p>
@@ -206,9 +150,9 @@ export function Contato() {
                 <button
                   type="submit"
                   disabled={estado === "enviando"}
-                  className="min-h-[56px] rounded-full bg-lime px-8 text-base font-semibold text-onlime transition-[background-color,transform] hover:bg-lime-soft active:translate-y-px disabled:opacity-60"
+                  className="min-h-[56px] cartaz-sm bg-lime px-6 text-small text-onlime transition-[background-color,transform] hover:bg-lime-soft active:translate-y-px disabled:opacity-60"
                 >
-                  {estado === "enviando" ? "Enviando…" : "Quero que o Luan me chame"}
+                  {estado === "enviando" ? "Enviando…" : "Pedir contato"}
                 </button>
               )}
               <p className="text-meta text-fg-subtle">
@@ -216,9 +160,6 @@ export function Contato() {
               </p>
             </form>
           )}
-        </Reveal>
-      </div>
-      </div>
-    </section>
+    </>
   );
 }

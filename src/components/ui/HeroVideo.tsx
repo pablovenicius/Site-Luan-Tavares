@@ -5,16 +5,17 @@ import { useEffect, useRef, useState } from "react";
 type Modo = "desktop" | "mobile";
 
 const VIDEOS: Record<Modo, string> = {
-  desktop: "/videos/hero-desktop.mp4",
-  mobile: "/videos/hero-mobile.mp4",
+  desktop: "/videos/abertura-computador.mp4",
+  mobile: "/videos/abertura-celular.mp4",
 };
 
 /**
- * Vídeo de fundo da primeira tela (Luan treinando com alunos, em loop e sem áudio).
+ * Vídeo de fundo da primeira tela: cortes rápidos do Luan treinando e com alunos, em loop e sem áudio.
+ * Montado por docs/video/montar.py.
  * - Mostra primeiro a imagem de capa (carrega rápido e serve de reserva).
  * - Não carrega o vídeo com "reduzir movimento" ou economia de dados.
  * - Pausa quando a primeira tela sai da vista, para poupar bateria.
- * Arquivos em public/videos: hero-desktop.mp4/.jpg e hero-mobile.mp4/.jpg
+ * Arquivos em public/videos: abertura-computador.mp4/.jpg e abertura-celular.mp4/.jpg
  */
 export function HeroVideo() {
   const [modo, setModo] = useState<Modo | null>(null);
@@ -47,8 +48,8 @@ export function HeroVideo() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-carbon">
       {/* Imagem de capa (também é o que aparece sem vídeo) */}
-      <div className="absolute inset-0 bg-[url('/videos/hero-mobile.jpg')] bg-cover bg-center lg:hidden" />
-      <div className="absolute inset-0 hidden bg-[url('/videos/hero-desktop.jpg')] bg-cover bg-center lg:block" />
+      <div className="absolute inset-0 bg-[url('/videos/abertura-celular.jpg')] bg-cover bg-center lg:hidden" />
+      <div className="absolute inset-0 hidden bg-[url('/videos/abertura-computador.jpg')] bg-cover bg-center lg:block" />
 
       {modo && (
         <video

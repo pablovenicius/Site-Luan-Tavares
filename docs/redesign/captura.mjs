@@ -16,7 +16,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let tabs;
 for (let i = 0; i < 50 && !tabs; i++) { await sleep(200); try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); } catch {} }
-const ws = new WebSocket(tabs.find((t) => t.type === 'page').webSocketDebuggerUrl);
+const ws = new WebSocket(tabs.find((t) => t.type === 'page' && t.url === 'about:blank').webSocketDebuggerUrl);
 await new Promise((r) => ws.addEventListener('open', r));
 let id = 0; const pend = new Map();
 ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } });
@@ -35,4 +35,4 @@ const full = await evalJs('document.documentElement.scrollHeight');
 const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: W, height: full, scale: 1 } });
 writeFileSync(out, Buffer.from(shot.result.data, 'base64'));
 console.log(out, W, 'x', full);
-ws.close(); proc.kill();
+ws.close(); proc.kill(); process.exit(0);

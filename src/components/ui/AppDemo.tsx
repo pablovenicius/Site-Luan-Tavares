@@ -182,7 +182,7 @@ export function AppDemo() {
       <div
         ref={raiz}
         onPointerDownCapture={assumir}
-        className="relative w-[clamp(232px,calc((100svh-300px)*0.47),292px)] rounded-[42px] bg-carbon p-[9px]"
+        className="relative w-full rounded-[42px] bg-carbon p-[9px]"
       >
         <div className="relative aspect-[9/19] overflow-hidden rounded-[34px] bg-white text-[#0E1013]">
           {tela === "treino" ? (
@@ -218,19 +218,19 @@ export function AppDemo() {
       </div>
 
       <figcaption className="mt-4 w-full text-center">
-        <p aria-live="polite" className="min-h-[3.1em] text-[26px] font-medium leading-[1.2] text-onlime lg:text-[19px] lg:leading-snug">
-          {tourAtivo && <span className="mr-2 font-mono text-[18px] lg:text-meta">{passo + 1}/{TOUR.length}</span>}
+        <p aria-live="polite" className="min-h-[3.1em] text-[15px] font-semibold leading-snug text-onlime">
+          {tourAtivo && <span className="mr-2 font-mono text-meta">{passo + 1}/{TOUR.length}</span>}
           {legenda}
         </p>
-        <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 font-mono text-[17px] text-onlime/75 lg:text-meta">
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 text-[11px] text-onlime/80">
           <span>Demonstração · dados de exemplo</span>
           {tourAtivo ? (
-            <button type="button" onClick={encerrarTour} className="min-h-[44px] font-sans text-[20px] font-semibold text-onlime underline underline-offset-4 lg:text-small">
+            <button type="button" onClick={encerrarTour} className="min-h-[44px] text-[13px] font-semibold text-onlime underline underline-offset-4">
               Pular tour
             </button>
           ) : (
             tourFeito && (
-              <button type="button" onClick={() => setPasso(0)} className="min-h-[44px] font-sans text-[20px] font-semibold text-onlime underline underline-offset-4 lg:text-small">
+              <button type="button" onClick={() => setPasso(0)} className="min-h-[44px] text-[13px] font-semibold text-onlime underline underline-offset-4">
                 Ver o tour de novo
               </button>
             )

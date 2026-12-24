@@ -1,98 +1,57 @@
 import Image from "next/image";
-import { siteConfig } from "@/config/site";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionLabel } from "@/components/ui/SectionLabel";
+import { whatsappLinks } from "@/lib/whatsapp";
+import { Icon, type IconName } from "@/components/icon-app";
+import { AppDemo } from "@/components/ui/AppDemo";
+import { Encaixe } from "@/components/ui/Encaixe";
 import { Palavras } from "@/components/ui/Palavras";
-import { EncaixeRolagem } from "@/components/ui/EncaixeRolagem";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
-const recursos = [
-  { titulo: "Treino sob medida", texto: "Montado para a sua rotina e o seu objetivo." },
-  { titulo: "Vídeo de cada exercício", texto: "Você vê a execução antes de fazer a série." },
-  { titulo: "Séries e carga registradas", texto: "Marque cada série feita e acompanhe a sua evolução." },
-  { titulo: "Chat comigo", texto: "Dúvida sobre exercício, dor ou mudança na rotina: é só chamar." },
-] as const;
+// Tudo aqui existe no app do aluno.
+const recursos: { icone: IconName; titulo: string; texto: string }[] = [
+  { icone: "dumbbell", titulo: "Treino do dia", texto: "Vídeo, séries, carga e descanso cronometrado." },
+  { icone: "chart", titulo: "Evolução", texto: "Peso, medidas e fotos em um lugar só." },
+  { icone: "clipboard", titulo: "Check-in", texto: "Peso, energia e sono, toda semana." },
+  { icone: "chat", titulo: "Chat comigo", texto: "Dúvida ou dor no treino: é só chamar." },
+  { icone: "trophy", titulo: "Team Luan", texto: "Ranking e fotos com os outros alunos." },
+  { icone: "bell", titulo: "Avisos", texto: "Lembretes e recados meus no app." },
+];
 
-/** Quem é o Luan: frase grande, foto com os alunos e os dois jeitos de treinar, e o que vem no app. */
+/** Seção especial do app: feito sob medida para o Luan. O celular é de verdade, dá para tocar. */
 export function Aplicativo() {
   return (
-    <section id="sobre" className="scroll-mt-[var(--hdr)] px-5 pb-16 pt-6 md:px-8 md:pb-24 lg:pt-10">
-      <div className="mx-auto max-w-[1400px] text-fg">
-        <SectionLabel>Quem sou</SectionLabel>
-        <Palavras
-          partes={[
-            {
-              texto: `Sou o Luan, personal trainer em ${siteConfig.city}. Monto o seu treino e acompanho cada série que você registra no app.`,
-            },
-          ]}
-          className="max-w-[24ch] font-display text-h3 font-medium md:text-h2 lg:text-h1"
-        />
-
-        <div className="mt-12 hidden lg:block">
-          <EncaixeRolagem
-            foto={
-              <Image
-                src="/images/galeria/time-alunos.jpg"
-                alt="Luan Tavares com um grupo de alunas e alunos após o treino"
-                fill
-                sizes="40vw"
-                className="object-cover"
-              />
-            }
-            blocos={[
-              <div key="online" className="flex w-full flex-col justify-between bg-lime p-6 text-onlime">
-                <p className="font-mono text-meta uppercase">Consultoria online</p>
-                <div>
-                  <p className="font-display text-h1 font-medium leading-none">Todo o Brasil</p>
-                  <p className="mt-3 text-body text-onlime/80">Treino no app, vídeo de cada exercício e chat comigo.</p>
-                </div>
-              </div>,
-              <div key="presencial" className="flex w-full flex-col justify-between bg-carbon p-6 text-[#F4F6F7]">
-                <p className="font-mono text-meta uppercase">Personal presencial</p>
-                <div>
-                  <p className="font-display text-h1 font-medium leading-none">{siteConfig.city}</p>
-                  <p className="mt-3 text-body text-[#B9BEC4]">Sessões individuais, comigo do seu lado.</p>
-                </div>
-              </div>,
-            ]}
+    <section id="app" className="bg-carbon text-ink">
+      <div className="grid lg:grid-cols-[1.25fr_1fr]">
+        <div className="px-5 pb-10 pt-14 lg:flex lg:flex-col lg:py-20 lg:pl-[max(32px,calc((100vw-1400px)/2))] lg:pr-14">
+          <Image src="/images/logo-luan-tavares-hd.webp" alt="" width={4311} height={2187} sizes="150px" className="h-auto w-[120px] lg:w-[150px]" />
+          <Palavras
+            partes={[{ texto: "Meu\u00a0app. Seu\u00a0treino." }]}
+            className="cartaz mt-6 max-w-[13ch] text-[clamp(32px,10.4vw,64px)] text-lime lg:text-[clamp(52px,5.2vw,92px)]"
           />
+          <p className="mt-5 max-w-[46ch] text-lead text-ink/85 lg:text-title lg:leading-normal">
+            Este aplicativo foi criado sob medida para a minha consultoria, com o meu nome e o meu jeito de treinar. Não é app
+            genérico: o que você abre é o treino que eu montei para você.
+          </p>
+          <ul className="mt-8 grid grid-cols-2 gap-x-5 border-t border-ink/25 lg:mt-12 lg:grid-cols-3 lg:gap-x-8">
+            {recursos.map((r) => (
+              <li key={r.titulo} className="border-b border-ink/15 py-4">
+                <Icon name={r.icone} className="h-6 w-6 text-lime" />
+                <h3 className="cartaz-sm mt-3 text-[14px]">{r.titulo}</h3>
+                <p className="mt-1 text-small leading-snug text-ink/75">{r.texto}</p>
+              </li>
+            ))}
+          </ul>
+          <WhatsAppButton href={whatsappLinks.online} section="app" size="lg" icon={false} arrow className="mt-8 w-full sm:w-auto lg:self-start">
+            Quero treinar pelo app
+          </WhatsAppButton>
         </div>
 
-        <div className="mt-12 grid gap-1 lg:hidden">
-          <Reveal variant="wipe" className="relative aspect-[4/5] overflow-hidden bg-ink-alt">
-            <Image
-              src="/images/galeria/time-alunos.jpg"
-              alt="Luan Tavares com um grupo de alunas e alunos após o treino"
-              fill
-              sizes="100vw"
-              className="object-cover"
-            />
-          </Reveal>
-          <div className="grid gap-1 sm:grid-cols-2">
-            <Reveal variant="wipe" className="flex min-h-[240px] flex-col justify-between bg-lime p-5 text-onlime md:p-6">
-              <p className="font-mono text-meta uppercase">Consultoria online</p>
-              <div>
-                <p className="font-display text-h2 font-medium leading-none">Todo o Brasil</p>
-                <p className="mt-3 text-body text-onlime/80">Treino no app, vídeo de cada exercício e chat comigo.</p>
-              </div>
-            </Reveal>
-            <Reveal variant="wipe" className="flex min-h-[240px] flex-col justify-between bg-carbon p-5 text-[#F4F6F7] md:p-6">
-              <p className="font-mono text-meta uppercase">Personal presencial</p>
-              <div>
-                <p className="font-display text-h2 font-medium leading-none">{siteConfig.city}</p>
-                <p className="mt-3 text-body text-[#B9BEC4]">Sessões individuais, comigo do seu lado.</p>
-              </div>
-            </Reveal>
+        <div className="flex h-[min(800px,205vw)] flex-col bg-lime px-4 pb-4 pt-5 text-onlime lg:h-auto lg:min-h-[800px] lg:px-8 lg:pb-6">
+          <p className="cartaz-sm text-center text-small">Toque e teste o app</p>
+          <div className="mt-4 min-h-0 flex-1">
+            <Encaixe>
+              <AppDemo />
+            </Encaixe>
           </div>
-        </div>
-
-        <div className="mt-16 grid gap-x-8 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4">
-          {recursos.map((r, i) => (
-            <Reveal key={r.titulo} delay={i * 60} className="border-t border-fg py-5">
-              <p className="font-mono text-meta text-fg-subtle">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-6 font-display text-title font-medium">{r.titulo}</h3>
-              <p className="mt-2 text-body text-fg-muted">{r.texto}</p>
-            </Reveal>
-          ))}
         </div>
       </div>
     </section>

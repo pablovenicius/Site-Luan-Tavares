@@ -60,10 +60,9 @@ export const siteConfig = {
 };
 
 export const navLinks = [
-  { href: "#sobre", label: "Sobre" },
-  { href: "#online", label: "Consultoria online" },
-  { href: "#presencial", label: "Presencial" },
-  { href: "#metodo", label: "Método" },
+  { href: "#treinar", label: "Como treinar" },
+  { href: "#app", label: "O app" },
   { href: "#fotos", label: "Fotos" },
   { href: "#faq", label: "Dúvidas" },
+  { href: "#contato", label: "Contato" },
 ] as const;

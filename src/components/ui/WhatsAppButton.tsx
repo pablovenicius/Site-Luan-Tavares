@@ -10,7 +10,7 @@ type Props = {
   /** Seção de origem do clique (analytics). */
   section: string;
   children: ReactNode;
-  variant?: "solid" | "outline";
+  variant?: "solid" | "outline" | "branco" | "preto";
   size?: "md" | "lg";
   icon?: boolean;
   arrow?: boolean;
@@ -20,14 +20,16 @@ type Props = {
 };
 
 const base =
-  "group relative inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-[color,background-color,border-color,transform] duration-200 active:translate-y-px";
+  "group relative inline-flex items-center justify-center gap-2.5 cartaz-sm transition-[color,background-color,border-color,transform] duration-200 active:translate-y-px";
 
 const variants = {
   solid:
     "bg-lime text-onlime hover:bg-lime-soft",
-  outline: "border border-fg/25 text-fg hover:border-fg",
+  outline: "border border-fg text-fg hover:bg-fg hover:text-ink",
+  branco: "bg-ink text-fg hover:bg-white",
+  preto: "bg-carbon text-ink hover:bg-carbon-alt",
 };
-const sizes = { md: "min-h-12 px-6 text-body", lg: "min-h-14 px-8 text-base" };
+const sizes = { md: "min-h-12 px-5 text-[13px]", lg: "min-h-14 px-6 text-small" };
 
 export function WhatsAppButton({
   href,
@@ -61,7 +63,7 @@ export function WhatsAppButton({
         </>
       )}
       {arrow && (
-        <IconArrow className="relative h-4 w-4 flex-none" />
+        <IconArrow className="relative h-4 w-4 flex-none transition-transform duration-300 group-hover:translate-x-1" />
       )}
     </a>
   );

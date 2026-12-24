@@ -7,8 +7,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Paleta clara do app (luan-app/clients/luan/brand.json): papel branco, tinta grafite, lima de marca-texto.
-        ink: { DEFAULT: "#FFFFFF", alt: "#F3F4F0", card: "#FAFAF8", deep: "#FFFFFF" },
+        // Fundo branco perolado (pedido do cliente), tinta grafite e o lima do app.
+        ink: { DEFAULT: "#F3F2ED", alt: "#E8E7E0", card: "#FBFAF7", deep: "#FFFFFF" },
         // bloco preto (logo, faixa escura, tela de treino em vídeo)
         carbon: { DEFAULT: "#0E1013", alt: "#171A1F" },
         lime: { DEFAULT: "#A8FF1F", dark: "#5FE31B", soft: "#9BF00F", ink: "#3B7A00" },
@@ -20,6 +20,7 @@ const config: Config = {
         danger: "#C53030",
       },
       fontFamily: {
+        cartaz: ["var(--font-cartaz)", "Arial Black", "sans-serif"],
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
