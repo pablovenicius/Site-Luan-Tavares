@@ -13,10 +13,10 @@ export function Footer() {
       <div className="mx-auto max-w-[1400px] border-t border-fg pt-4 md:pt-6">
         <div className="flex items-end justify-between gap-6 md:grid md:grid-cols-[1fr_auto] md:items-end">
           <Image
-            src="/images/logo-luan-tavares-claro-1600.webp"
+            src="/images/logo-luan-tavares-claro.svg"
             alt={siteConfig.brand}
-            width={1600}
-            height={789}
+            width={4191}
+            height={2067}
             unoptimized
             className="h-auto w-[120px] md:w-[220px]"
           />

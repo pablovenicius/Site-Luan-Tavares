@@ -22,7 +22,7 @@ export function Aplicativo() {
     <section id="app" className="bg-carbon text-ink">
       <div className="grid lg:grid-cols-[1.25fr_1fr]">
         <div className="px-5 pb-7 pt-9 md:pb-10 md:pt-14 lg:flex lg:flex-col lg:py-20 lg:pl-[max(32px,calc((100vw-1400px)/2))] lg:pr-14">
-          <Image src="/images/logo-luan-tavares-hd.webp" alt="" width={4311} height={2187} sizes="150px" className="hidden h-auto w-[120px] md:block lg:w-[150px]" />
+          <Image src="/images/logo-luan-tavares-escuro.svg" alt="" width={4191} height={2067} unoptimized className="hidden h-auto w-[120px] md:block lg:w-[150px]" />
           <Palavras
             partes={[{ texto: "Meu\u00a0app. Seu\u00a0treino." }]}
             className="cartaz md:mt-6 max-w-[13ch] text-[clamp(32px,10.4vw,64px)] text-lime lg:text-[clamp(52px,5.2vw,92px)]"

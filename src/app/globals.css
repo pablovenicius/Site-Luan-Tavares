@@ -4,13 +4,13 @@
 
 :root {
   --hdr: 64px;
-  --logo-w: 128px;
+  --logo-w: 136px;
   --ease-forte: cubic-bezier(0.76, 0, 0.24, 1);
 }
 @media (min-width: 1024px) {
   :root {
     --hdr: 80px;
-    --logo-w: 168px;
+    --logo-w: 178px;
   }
 }
 
@@ -114,12 +114,12 @@ h2.font-display {
 }
 .lt-logo-img {
   position: absolute;
-  left: 10%;
-  top: 14%;
-  width: 80%;
-  height: 72%;
+  right: 0;
+  top: 6%;
+  width: auto;
+  height: 88%;
   object-fit: contain;
-  object-position: left center;
+  object-position: right center;
 }
 
 /* topo some ao rolar para baixo */

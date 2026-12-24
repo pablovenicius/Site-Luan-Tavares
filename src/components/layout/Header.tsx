@@ -71,11 +71,11 @@ export function Header() {
       {/* logo fixa no canto */}
       <a href="#topo" aria-label={`${siteConfig.brand}, início`} className="lt-logo block overflow-hidden bg-ink">
         <Image
-          src="/images/logo-luan-tavares-claro-1600.webp"
+          src="/images/logo-luan-tavares-claro.svg"
           unoptimized
           alt={siteConfig.brand}
-          width={1600}
-          height={789}
+          width={4191}
+          height={2067}
           sizes="(min-width: 768px) 440px, 76vw"
           priority
           className="lt-logo-img"

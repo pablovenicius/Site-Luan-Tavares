@@ -249,7 +249,7 @@ function Barra({ voltar }: { voltar?: () => void }) {
       ) : (
         <span className="w-8" />
       )}
-      <Image src="/images/logo-luan-tavares-claro-1600.webp" alt="" width={1600} height={789} unoptimized className="h-7 w-auto" />
+      <Image src="/images/logo-luan-tavares-claro.svg" alt="" width={4191} height={2067} unoptimized className="h-7 w-auto" />
       {voltar ? (
         <span className="w-8" />
       ) : (
