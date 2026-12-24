@@ -23,7 +23,7 @@ export function Header() {
     const ver = () => {
       raf = 0;
       const y = window.scrollY;
-      if (h.hasAttribute("data-intro") || y < 80 || y < ultimo - 4) h.classList.remove("lt-oculta");
+      if (y < 80 || y < ultimo - 4) h.classList.remove("lt-oculta");
       else if (y > ultimo + 4) h.classList.add("lt-oculta");
       ultimo = y;
     };
@@ -68,7 +68,7 @@ export function Header() {
 
   return (
     <>
-      {/* bloco branco da logo: na abertura é o quadrado do centro, sobre o vídeo */}
+      {/* logo fixa no canto */}
       <a href="#topo" aria-label={`${siteConfig.brand}, início`} className="lt-logo block overflow-hidden bg-ink">
         <Image
           src="/images/logo-luan-tavares-claro-1600.webp"
@@ -80,23 +80,10 @@ export function Header() {
           priority
           className="lt-logo-img"
         />
-        <span
-          aria-hidden="true"
-          className="lt-logo-rodape absolute inset-x-[8%] bottom-[7%] flex items-end justify-between gap-4 text-fg"
-        >
-          <span className="whitespace-nowrap font-mono text-[10px] leading-snug sm:text-meta">
-            Personal trainer
-            <br />
-            CREF {siteConfig.cref}
-          </span>
-          <span className="font-display text-[clamp(26px,7vw,56px)] font-medium leading-none tracking-[-0.03em]">
-            {siteConfig.city}
-          </span>
-        </span>
       </a>
 
       <header className="fixed inset-x-0 top-0 z-[100] flex h-[var(--hdr)] bg-ink pl-[var(--logo-w)]">
-        <nav aria-label="Navegação principal" className="lt-barra-fade flex flex-1 items-center justify-end gap-2 px-4 lg:gap-8 lg:px-8">
+        <nav aria-label="Navegação principal" className="flex flex-1 items-center justify-end gap-2 px-4 lg:gap-8 lg:px-8">
           <div className="mr-auto hidden items-center gap-8 pl-6 lg:flex">
             {navLinks.map((l) => (
               <a key={l.href} href={l.href} className="cartaz-sm text-[13px] text-fg underline-offset-8 hover:underline">

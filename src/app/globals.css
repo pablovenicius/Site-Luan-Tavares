@@ -5,7 +5,7 @@
 :root {
   --hdr: 64px;
   --logo-w: 128px;
-  --ease-abertura: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-forte: cubic-bezier(0.76, 0, 0.24, 1);
 }
 @media (min-width: 1024px) {
   :root {
@@ -96,17 +96,13 @@ h2.font-display {
 /* Faixa colorida que entra de baixo para cima (capítulos), como a referência */
 .rv-wipe {
   clip-path: inset(100% 0 0 0);
-  transition: clip-path 0.9s var(--ease-abertura);
+  transition: clip-path 0.9s var(--ease-forte);
 }
 .rv-wipe.rv-in {
   clip-path: inset(0 0 0 0);
 }
 
-/* ---------- Abertura ----------
- * html[data-intro]: estado inicial (vídeo em tela cheia e o quadrado preto da logo no centro).
- * Ao tirar o atributo, tudo vai para o lugar final com transição; html.intro-run liga os atrasos.
- * Sem JavaScript ou com "reduzir movimento", o atributo nunca é posto e a página abre pronta.
- */
+/* logo fixa no canto, na altura da barra */
 .lt-logo {
   position: fixed;
   z-index: 120;
@@ -114,11 +110,7 @@ h2.font-display {
   left: 0;
   width: var(--logo-w);
   height: var(--hdr);
-  transform: none;
-  clip-path: inset(0 0 0 0);
-  transition: top 1s var(--ease-abertura), left 1s var(--ease-abertura), width 1s var(--ease-abertura),
-    height 0.8s var(--ease-abertura), transform 1s var(--ease-abertura), clip-path 0.7s var(--ease-abertura),
-    translate 0.4s var(--ease-abertura);
+  transition: translate 0.4s var(--ease-forte);
 }
 .lt-logo-img {
   position: absolute;
@@ -128,63 +120,6 @@ h2.font-display {
   height: 72%;
   object-fit: contain;
   object-position: left center;
-  transition: top 0.8s var(--ease-abertura), height 0.8s var(--ease-abertura), opacity 0.6s ease 0.25s,
-    transform 0.8s var(--ease-abertura) 0.2s;
-}
-.lt-logo-rodape {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-html[data-intro] .lt-logo {
-  top: 50%;
-  left: 50%;
-  width: min(76vw, 440px);
-  height: min(76vw, 440px);
-  transform: translate(-50%, -50%);
-}
-html[data-intro] .lt-logo-img {
-  top: 8%;
-  height: 30%;
-}
-html[data-intro] header {
-  background: transparent;
-  border-color: transparent;
-}
-html[data-intro] .lt-logo-rodape {
-  opacity: 1;
-  transform: none;
-}
-/* etapas da abertura (como na referência):
-   a) o quadrado surge crescendo do centro; b) logo e textos sobem dentro dele;
-   c) o quadrado se achata num retângulo só com a logo; depois voa para o canto */
-.lt-logo-rodape {
-  transition: opacity 0.4s ease, transform 0.8s var(--ease-abertura);
-}
-html[data-intro="a"] .lt-logo {
-  clip-path: inset(50% 50% 50% 50%);
-}
-html[data-intro="a"] .lt-logo-img {
-  opacity: 0;
-  transform: translateY(40%);
-}
-html[data-intro="a"] .lt-logo-rodape {
-  opacity: 0;
-  transform: translateY(60%);
-}
-html[data-intro="b"] .lt-logo-rodape {
-  transition-delay: 0.35s;
-}
-html[data-intro="c"] .lt-logo {
-  height: calc(min(76vw, 440px) * 0.42);
-}
-html[data-intro="c"] .lt-logo-img {
-  top: 14%;
-  height: 72%;
-  object-position: center;
-}
-html[data-intro="c"] .lt-logo-rodape {
-  opacity: 0;
-  transform: translateY(40%);
 }
 
 /* topo some ao rolar para baixo */
@@ -209,17 +144,12 @@ html.lt-oculta .lt-logo {
 .lt-pal > span {
   display: inline-block;
   transform: none;
-  transition: transform 0.9s var(--ease-abertura);
+  transition: transform 0.9s var(--ease-forte);
   transition-delay: calc(var(--i, 0) * 60ms);
 }
-html[data-intro] .lt-hero-pal .lt-pal > span,
 .lt-revela:not(.on) .lt-pal > span {
   transform: translateY(135%);
 }
-html.intro-run .lt-hero-pal .lt-pal > span {
-  transition-delay: calc(0.45s + var(--i, 0) * 70ms);
-}
-
 /* o topo se desfaz no vídeo e no conteúdo, sem linha dura */
 header::after {
   content: "";
@@ -230,14 +160,8 @@ header::after {
   pointer-events: none;
   transition: opacity 0.5s ease;
 }
-html[data-intro] header::after,
-html[data-intro] .lt-barra-fade,
-html[data-intro] .lt-entra,
 html.lt-oculta header::after {
   opacity: 0;
-}
-.lt-barra-fade {
-  transition: opacity 0.5s ease;
 }
 
 /* faixa lima: as palavras aparecem uma a uma, batidas, como letreiro */
@@ -253,27 +177,9 @@ html.lt-oculta header::after {
   opacity: 0;
 }
 
-/* o vídeo começa embaixo da barra, para ela não cobrir a cabeça de ninguém; na abertura ele ocupa a tela toda */
+/* o vídeo começa embaixo da barra, para ela não cobrir a cabeça de ninguém */
 .lt-video {
   top: var(--hdr);
-  transition: top 0.8s var(--ease-abertura);
-}
-html[data-intro] .lt-video {
-  top: 0;
-}
-
-.lt-entra {
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-html[data-intro] .lt-entra {
-  transform: translateY(18px);
-}
-
-html.intro-run .lt-barra-fade {
-  transition-delay: 0.5s;
-}
-html.intro-run .lt-entra {
-  transition-delay: 0.8s;
 }
 
 @media (prefers-reduced-motion: reduce) {

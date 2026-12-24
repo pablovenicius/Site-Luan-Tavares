@@ -64,15 +64,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" suppressHydrationWarning className={`${cartaz.variable} ${display.variable} ${jakarta.variable} ${mono.variable}`}>
       <head>
-        {/* Abertura (logo no centro que vai para o canto): em toda visita, sem "reduzir movimento"
-            e sem link direto para uma seção.
-            Ao atualizar a página, ela sempre volta ao topo (sem a âncora) e refaz a abertura. Espera a logo carregar (no máximo 0,9 s) para o quadrado não aparecer vazio. Roda antes da pintura para não piscar e termina sozinha, sem esperar o React carregar. */}
+        {/* capa do vídeo da primeira tela: chega junto com o título */}
+        <link rel="preload" as="image" href="/videos/abertura-celular.jpg" media="(max-width: 1023px)" />
+        <link rel="preload" as="image" href="/videos/abertura-computador.jpg" media="(min-width: 1024px)" />
+        {/* Ao atualizar a página, ela sempre volta ao topo (sem a âncora). */}
         <script
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{
             __html:
-              "try{var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if('scrollRestoration' in history)history.scrollRestoration='manual';if(nv&&nv.type==='reload'&&location.hash)history.replaceState(null,'',location.pathname+location.search);if(!location.hash)scrollTo(0,0)}catch(e){}" +
-              "try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){d.setAttribute('data-intro','a');d.classList.add('intro-run');d.style.overflow='hidden';var T=[],fim=function(){if(window.__ltFim)return;window.__ltFim=1;T.forEach(clearTimeout);d.removeAttribute('data-intro');setTimeout(function(){d.classList.remove('intro-run');d.style.overflow='';try{sessionStorage.setItem('lt-abertura','1')}catch(e){}dispatchEvent(new Event('lt-abertura-fim'))},1400)};var foi=0,vai=function(){if(foi||window.__ltFim)return;foi=1;T.push(setTimeout(function(){d.setAttribute('data-intro','b')},60));T.push(setTimeout(function(){d.setAttribute('data-intro','c')},1350));T.push(setTimeout(fim,1950))},im=new Image();im.onload=function(){im.decode?im.decode().then(vai,vai):vai()};im.onerror=vai;im.src='/images/logo-luan-tavares-claro-1600.webp';setTimeout(vai,900);['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,fim,{once:true,passive:true})})}}catch(e){}",
+              "try{var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if('scrollRestoration' in history)history.scrollRestoration='manual';if(nv&&nv.type==='reload'&&location.hash)history.replaceState(null,'',location.pathname+location.search);if(!location.hash)scrollTo(0,0)}catch(e){}",
           }}
         />
         <script

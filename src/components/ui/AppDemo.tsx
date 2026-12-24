@@ -85,7 +85,7 @@ export function AppDemo() {
     setDescanso(0);
   }, []);
 
-  // começa o tour quando o celular aparece (e depois da abertura do site)
+  // começa o tour quando o celular aparece
   useEffect(() => {
     const el = raiz.current;
     if (!el || tourFeito) return;
@@ -102,13 +102,9 @@ export function AppDemo() {
       );
       io.observe(el);
     };
-    const h = document.documentElement;
-    if (h.hasAttribute("data-intro") || h.classList.contains("intro-run")) {
-      window.addEventListener("lt-abertura-fim", iniciar, { once: true });
-    } else iniciar();
+    iniciar();
     return () => {
       io?.disconnect();
-      window.removeEventListener("lt-abertura-fim", iniciar);
     };
   }, [tourFeito]);
 
