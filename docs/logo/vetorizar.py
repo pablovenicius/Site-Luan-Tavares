@@ -1,4 +1,4 @@
-"""Redesenha a logo em vetor (SVG). Símbolo: vértices medidos à mão. Letras: contorno do original em alta, suavizado.
+"""Redesenha a logo em vetor (SVG). Símbolo: vértices medidos à mão. Composição igual à da arte do Luan no Instagram. Letras: contorno do original em alta, suavizado.
 Uso: python docs/logo/vetorizar.py  (gera public/images/logo-luan-tavares-{claro,escuro}.svg)"""
 import cv2, numpy as np
 from PIL import Image
@@ -34,17 +34,19 @@ def letra(ch, x1, x2):
       "S": f"M{r - 1:.0f} {t + 14}C{r - 8:.0f} {t - 6} {l + 2:.0f} {t - 8} {l + 2:.0f} {t + 22}C{l + 2:.0f} {M0 + 2:.0f} {r + 2:.0f} {M0 - 4:.0f} {r:.0f} {b - 22}C{r - 2:.0f} {b + 8} {l + 4:.0f} {b + 8} {l - 1:.0f} {b - 20}",
     }[ch]
 pos = [("P",38,95),("E",128,178),("R",217,272),("S",300,357),("O",387,482),("N",516,590),("A",622,709),("L",741,785),("T",858,911),("R",942,998),("A",1027,1113),("I",1145,1162),("N",1200,1273),("E",1313,1364),("R",1398,1455)]
-sub = "".join(letra(c, round(1200 + a1 * 1.2667 - X0), round(1200 + b1 * 1.2667 - X0)) for c, a1, b1 in pos)
+def junta(quais): return "".join(letra(c, round(1200 + a1 * 1.2667 - X0), round(1200 + b1 * 1.2667 - X0)) for c, a1, b1 in pos if c in quais)
+sub, bico = junta("PERSOLTI"), junta("NA")  # N e A com a ponta aparada
 def pol(*pts): return "M" + "L".join(f"{x + 1400 - X0} {y + 30 - Y0}" for x, y in pts) + "Z"
 V = pol((30, 37), (266, 37), (769, 812), (983, 500), (1090, 667), (762, 1168))
 Vdentro = pol((30, 37), (266, 37), (769, 812), (983, 500), (990, 662), (838, 888), (795, 903), (708, 898), (208, 118))
 Vdir = pol((983, 500), (1090, 667), (762, 1168), (767, 1005), (838, 888), (990, 662))
 T = pol((516, 37), (1500, 37), (1388, 222), (1118, 222), (1246, 430), (1143, 596), (906, 222), (630, 222))
 Tcima = pol((516, 37), (1500, 37), (1362, 122), (1080, 122), (1013, 228), (950, 122), (665, 122))
-temas = {  # base, face de cima, face direita, verde base, verde face, letras (de, até), verde do texto
-  "claro": ("#45474C", "#63666C", "#303237", "#3F8400", "#4F9F00", "#54565B", "#3C3E43", "#458F00"),
-  "escuro": ("#C9CBCE", "#F6F6F5", "#A9ACB0", "#4FC400", "#8DF000", "#FFFFFF", "#D3D5D7", "#7BE600"),
+temas = {  # base, face de cima, face direita, verde base (de, até), verde face (de, até), letras (de, até), verde do texto
+  # verdes medidos na arte do Luan (Instagram): claro #84F23A, médio #6CE117, escuro #53C208
+  "claro": ("#45474C", "#63666C", "#303237", "#3DAE05", "#5FD312", "#5FD312", "#7BEA2C", "#54565B", "#3C3E43", "#4DBD0A"),
+  "escuro": ("#C9CBCE", "#F6F6F5", "#A9ACB0", "#46BC06", "#6CE117", "#6CE117", "#8BF542", "#FFFFFF", "#D3D5D7", "#6CE117"),
 }
-for nome_tema, (b, c, d, vb, vc, l1, l2, vt) in temas.items():
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{l1}"/><stop offset="1" stop-color="{l2}"/></linearGradient></defs><path fill="{b}" d="{V}"/><path fill="{c}" d="{Vdentro}"/><path fill="{d}" d="{Vdir}"/><path fill="{vb}" d="{T}"/><path fill="{vc}" d="{Tcima}"/><path fill="url(#l)" fill-rule="evenodd" d="{nome}"/><path fill="none" stroke="{vt}" stroke-width="{G}" stroke-linejoin="bevel" d="{sub}"/><path fill="{vt}" d="M30 2006h950v18H30zM3225 2006h960v18h-960z"/></svg>'''
+for nome_tema, (b, c, d, v1, v2, v3, v4, l1, l2, vt) in temas.items():
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{l1}"/><stop offset="1" stop-color="{l2}"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="{v1}"/><stop offset="1" stop-color="{v2}"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop stop-color="{v3}"/><stop offset="1" stop-color="{v4}"/></linearGradient></defs><g transform="translate(-344 -8) scale(1.15)"><path fill="{b}" d="{V}"/><path fill="{c}" d="{Vdentro}"/><path fill="{d}" d="{Vdir}"/><path fill="url(#t)" d="{T}"/><path fill="url(#f)" d="{Tcima}"/></g><g transform="translate(0 -70)"><path fill="url(#l)" fill-rule="evenodd" d="{nome}"/></g><g transform="translate(-1042 -1027) scale(1.5)"><path fill="none" stroke="{vt}" stroke-width="{G}" d="{sub}"/><path fill="none" stroke="{vt}" stroke-width="{G}" stroke-linejoin="bevel" d="{bico}"/></g><path fill="{vt}" d="M8 1960h560v26H8zM3610 1960h573v26h-573z"/></svg>'''
     open(f"public/images/logo-luan-tavares-{nome_tema}.svg", "w").write(svg); print(nome_tema, len(svg))
