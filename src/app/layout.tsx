@@ -11,6 +11,7 @@ const cartaz = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-c
 const display = Space_Grotesk({
   subsets: ["latin"],
   weight: ["500", "600"],
+  preload: false, // só no app de demonstração, mais abaixo na página
   variable: "--font-display",
   display: "swap",
 });
@@ -25,6 +26,7 @@ const jakarta = Plus_Jakarta_Sans({
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
+  preload: false,
   variable: "--font-mono",
   display: "swap",
 });
@@ -33,7 +35,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: siteConfig.title,
   description: siteConfig.description,
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  verification: siteConfig.googleVerification ? { google: siteConfig.googleVerification } : undefined,
   alternates: { canonical: "/" },
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },
   openGraph: {
@@ -64,9 +67,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" suppressHydrationWarning className={`${cartaz.variable} ${display.variable} ${jakarta.variable} ${mono.variable}`}>
       <head>
-        {/* capa do vídeo da primeira tela: chega junto com o título */}
-        <link rel="preload" as="image" href="/videos/abertura-celular.jpg" media="(max-width: 1023px)" />
-        <link rel="preload" as="image" href="/videos/abertura-computador.jpg" media="(min-width: 1024px)" />
         {/* Ao atualizar a página, ela sempre volta ao topo (sem a âncora). */}
         <script
           // eslint-disable-next-line react/no-danger

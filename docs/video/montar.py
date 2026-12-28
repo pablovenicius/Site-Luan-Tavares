@@ -36,3 +36,9 @@ def montar(nome):
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", s, "-frames:v", "1", "-update", "1", "-q:v", "5", s.replace(".mp4", ".jpg")], check=True)
 if __name__ == "__main__":
     with ThreadPoolExecutor(1) as ex: list(ex.map(montar, sys.argv[1:] or V))
+    # a capa da abertura vai em webp, mais leve (o site usa .webp nela e .jpg nos cartões)
+    import os
+    from PIL import Image
+    for n in ("abertura-celular", "abertura-computador"):
+        if os.path.exists(f"{OUT}/{n}.jpg"):
+            Image.open(f"{OUT}/{n}.jpg").save(f"{OUT}/{n}.webp", quality=62, method=6); os.remove(f"{OUT}/{n}.jpg")

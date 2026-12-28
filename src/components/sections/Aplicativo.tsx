@@ -47,7 +47,8 @@ export function Aplicativo() {
 
         <div className="flex h-[clamp(620px,180vw,720px)] flex-col bg-lime px-4 pb-2 pt-4 md:h-[800px] md:pb-4 md:pt-5 text-onlime lg:h-auto lg:min-h-[800px] lg:px-8 lg:pb-6">
           <p className="cartaz-sm text-center text-small">Toque e teste o app</p>
-          <div className="mt-2 min-h-0 md:mt-4 flex-1">
+          {/* o navegador só monta o app de demonstração quando ele chega perto da tela */}
+          <div className="mt-2 min-h-0 flex-1 [content-visibility:auto] md:mt-4">
             <Encaixe>
               <AppDemo />
             </Encaixe>

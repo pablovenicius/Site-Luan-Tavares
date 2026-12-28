@@ -15,7 +15,7 @@ const VIDEOS: Record<Modo, string> = {
  * - Mostra primeiro a imagem de capa (carrega rápido e serve de reserva).
  * - Não carrega o vídeo com "reduzir movimento" ou economia de dados.
  * - Pausa quando a primeira tela sai da vista, para poupar bateria.
- * Arquivos em public/videos: abertura-computador.mp4/.jpg e abertura-celular.mp4/.jpg
+ * Arquivos em public/videos: abertura-computador.mp4/.webp e abertura-celular.mp4/.webp
  */
 export function HeroVideo() {
   const [modo, setModo] = useState<Modo | null>(null);
@@ -27,7 +27,11 @@ export function HeroVideo() {
     const conexao = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (reduzir || conexao?.saveData) return;
     // computador: vídeo deitado; celular e tablet (faixa estreita e alta): vídeo em pé
-    setModo(window.matchMedia("(min-width: 1024px)").matches ? "desktop" : "mobile");
+    const comecar = () => setModo(window.matchMedia("(min-width: 1024px)").matches ? "desktop" : "mobile");
+    // o vídeo é pesado: espera a página terminar de carregar (a capa já está na tela)
+    if (document.readyState === "complete") return comecar();
+    window.addEventListener("load", comecar, { once: true });
+    return () => window.removeEventListener("load", comecar);
   }, []);
 
   useEffect(() => {
@@ -48,8 +52,8 @@ export function HeroVideo() {
   return (
     <div aria-hidden="true" className="lt-video pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden bg-carbon">
       {/* Imagem de capa (também é o que aparece sem vídeo) */}
-      <div className="absolute inset-0 bg-[url('/videos/abertura-celular.jpg')] bg-cover bg-top lg:hidden" />
-      <div className="absolute inset-0 hidden bg-[url('/videos/abertura-computador.jpg')] bg-cover bg-top lg:block" />
+      <div className="absolute inset-0 bg-[url('/videos/abertura-celular.webp')] bg-cover bg-top lg:hidden" />
+      <div className="absolute inset-0 hidden bg-[url('/videos/abertura-computador.webp')] bg-cover bg-top lg:block" />
 
       {modo && (
         <video

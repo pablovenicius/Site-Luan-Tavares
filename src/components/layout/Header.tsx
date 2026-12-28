@@ -10,7 +10,8 @@ import { Icon } from "@/components/icon-app";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { cn } from "@/lib/cn";
 
-export function Header() {
+/** base: "" na página principal; "/" nas outras, para os links voltarem às seções dela. */
+export function Header({ base = "" }: { base?: "" | "/" }) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -69,7 +70,7 @@ export function Header() {
   return (
     <>
       {/* logo fixa no canto */}
-      <a href="#topo" aria-label={`${siteConfig.brand}, início`} className="lt-logo block overflow-hidden bg-ink">
+      <a href={base || "#topo"} aria-label={`${siteConfig.brand}, início`} className="lt-logo block overflow-hidden bg-ink">
         <Image
           src="/images/logo-luan-tavares-claro.svg"
           unoptimized
@@ -86,7 +87,7 @@ export function Header() {
         <nav aria-label="Navegação principal" className="flex flex-1 items-center justify-end gap-2 px-4 lg:gap-8 lg:px-8">
           <div className="mr-auto hidden items-center gap-8 pl-6 lg:flex">
             {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="cartaz-sm text-[13px] text-fg underline-offset-8 hover:underline">
+              <a key={l.href} href={`${base}${l.href}`} className="cartaz-sm text-[13px] text-fg underline-offset-8 hover:underline">
                 {l.label}
               </a>
             ))}
@@ -144,7 +145,7 @@ export function Header() {
           {navLinks.map((c, i) => (
             <a
               key={c.href}
-              href={c.href}
+              href={`${base}${c.href}`}
               onClick={() => setOpen(false)}
               style={{ transitionDelay: open ? `${280 + i * 70}ms` : "0ms" }}
               className={cn(

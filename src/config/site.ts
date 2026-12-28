@@ -7,7 +7,7 @@ export const siteConfig = {
   brand: "Luan Tavares – Personal Trainer",
 
   // SEO
-  title: "Consultoria Online de Treino | Luan Tavares – Personal Trainer em Aracaju",
+  title: "Luan Tavares | Personal Trainer em Aracaju e Online",
   description:
     "Personal trainer em Aracaju, CREF 004777-G/SE. Consultoria online com treino no app, vídeos e chat, para todo o Brasil, e treino presencial em Aracaju.",
   // Endereço público do site, sem barra no fim.
@@ -19,6 +19,11 @@ export const siteConfig = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "https://site-luan-tavares.vercel.app")
   ).replace(/\/$/, ""),
+
+  // Código que o Google Search Console dá para provar que o site é seu (método "tag HTML"): cole só o conteúdo de content="...".
+  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ?? "",
+  // Data da última mudança de texto do site (vai no sitemap). Atualize quando mudar o conteúdo.
+  atualizadoEm: "2026-12-28",
 
   // Atendimento
   city: "Aracaju",
@@ -58,6 +63,12 @@ export const siteConfig = {
     ] as { src: string; alt: string; legenda?: string }[],
   },
 };
+
+/** Uma página para cada serviço real (aparecem no rodapé e no sitemap). */
+export const paginas = [
+  { href: "/consultoria-online", label: "Consultoria online" },
+  { href: "/personal-trainer-aracaju", label: "Personal trainer em Aracaju" },
+] as const;
 
 export const navLinks = [
   { href: "#treinar", label: "Como treinar" },

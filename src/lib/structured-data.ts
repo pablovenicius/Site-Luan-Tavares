@@ -110,14 +110,45 @@ export function getStructuredData() {
           recognizedBy: { "@type": "Organization", name: "Conselho Regional de Educação Física" },
         },
       },
+    ],
+  };
+}
+
+/** Dúvidas da página principal. */
+export function getFaqData() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${siteConfig.url}/#duvidas`,
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.pergunta,
+      acceptedAnswer: { "@type": "Answer", text: item.resposta },
+    })),
+  };
+}
+
+/** Página de um serviço: o serviço, quem presta e o caminho a partir da página principal. */
+export function getServicoData(p: { caminho: string; nome: string; descricao: string; local: "Brasil" | "Aracaju" }) {
+  const u = siteConfig.url;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        "@type": "FAQPage",
-        "@id": `${u}/#duvidas`,
-        mainEntity: faqItems.map((item) => ({
-          "@type": "Question",
-          name: item.pergunta,
-          acceptedAnswer: { "@type": "Answer", text: item.resposta },
-        })),
+        "@type": "Service",
+        "@id": `${u}${p.caminho}#servico`,
+        name: p.nome,
+        url: `${u}${p.caminho}`,
+        description: p.descricao,
+        areaServed: p.local === "Brasil" ? { "@type": "Country", name: "Brasil" } : { "@type": "City", name: siteConfig.city },
+        provider: { "@id": `${u}/#negocio` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: siteConfig.name, item: `${u}/` },
+          { "@type": "ListItem", position: 2, name: p.nome, item: `${u}${p.caminho}` },
+        ],
       },
     ],
   };

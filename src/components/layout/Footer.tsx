@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { siteConfig } from "@/config/site";
+import { paginas, siteConfig } from "@/config/site";
 import { whatsappLinks } from "@/lib/whatsapp";
 import { IconInstagram } from "@/components/icons";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
@@ -36,7 +36,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-3 flex md:mt-6 flex-wrap justify-between gap-2 text-meta text-fg-subtle">
+        <nav aria-label="Serviços" className="mt-3 flex flex-wrap gap-x-6 md:mt-6">
+          {paginas.map((p) => (
+            <a key={p.href} href={p.href} className="flex min-h-[44px] items-center text-small font-semibold text-fg underline underline-offset-4">
+              {p.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="mt-1 flex flex-wrap justify-between gap-2 text-meta text-fg-subtle">
           <p>
             © {year} {siteConfig.brand}
           </p>
