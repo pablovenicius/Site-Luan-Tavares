@@ -12,13 +12,8 @@ export const siteConfig = {
     "Personal trainer em Aracaju, CREF 004777-G/SE. Consultoria online com treino no app, vídeos e chat, para todo o Brasil, e treino presencial em Aracaju.",
   // Endereço público do site, sem barra no fim.
   // Quando houver domínio próprio, defina NEXT_PUBLIC_SITE_URL na Vercel (ex.: https://www.luantavares.com.br).
-  // Até lá, usa o endereço de produção que a própria Vercel informa no build.
-  url: (
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "https://site-luan-tavares.vercel.app")
-  ).replace(/\/$/, ""),
+  // Fixo de propósito: o repositório publica em dois projetos da Vercel, e a cópia precisa apontar para o oficial.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://site-luan-tavares.vercel.app").replace(/\/$/, ""),
 
   // Código que o Google Search Console dá para provar que o site é seu (método "tag HTML"): cole só o conteúdo de content="...".
   googleVerification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ?? "",
